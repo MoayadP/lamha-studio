@@ -172,6 +172,7 @@ const LamhaLocale = (() => {
  });
  Object.assign(en, {'معرض الخطط':'Plans gallery','مرّر أفقياً لاستكشاف الخطط':'Scroll sideways to explore the plans','السابق':'Previous','التالي':'Next'});
  Object.assign(en, {'صفحات الموقع':'Site pages'});
+ Object.assign(en, {'افتح الموقع على الكمبيوتر لتجربة أفضل.':'Open the site on a desktop for the best experience.'});
  Object.freeze(en);
  const browser=typeof document!=='undefined';
  const root=browser?document.documentElement:null;

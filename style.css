@@ -172,3 +172,21 @@ dialog[open]{animation:dialog-in .25s cubic-bezier(.2,.7,.25,1) both}
 [data-theme="dark"] .skip{color:var(--ink)}
 [data-theme="dark"] dialog :is(input,textarea,select){background:#2b2222;color:var(--paper);border-color:#7e6a66}
 [data-theme="dark"] dialog .dialog-top button{color:var(--paper);border-color:#7e6a66}
+
+/* Keep the interactive mark in the middle on phones, with its note above it. */
+.hero-mobile-note{display:none}
+@media(max-width:760px){
+ .hero{--brand-mobile-center:clamp(196px,46%,calc(100% - 255px));--brand-mobile-width:min(79vw,440px);--board-glow-y:46%}
+ .hero #brand{
+  position:absolute;left:50%;top:var(--brand-mobile-center);
+  width:var(--brand-mobile-width);margin:0;transform:translate(-50%,-50%);
+ }
+ .hero-mobile-note{
+  display:block;position:absolute;z-index:2;left:50%;
+  top:calc(var(--brand-mobile-center) - var(--brand-mobile-width) * .222 - 16px);
+  transform:translate(-50%,-100%);margin:0;text-align:center;
+  width:max-content;max-width:calc(100% - 36px);
+  color:inherit;opacity:.76;font-size:.84rem;line-height:1.55;pointer-events:none;
+ }
+ .billboard-morph:not([data-board-state="open"]) .hero-mobile-note{visibility:hidden}
+}

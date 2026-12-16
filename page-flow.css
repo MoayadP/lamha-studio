@@ -1,0 +1,11 @@
+/* Lightweight page changes only. Heavy destinations use their existing loaders. */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:230ms}
+::view-transition-old(root){animation:lamha-route-out 160ms ease-in both}
+::view-transition-new(root){animation:lamha-route-in 230ms cubic-bezier(.22,.74,.22,1) both}
+@keyframes lamha-route-out{from{opacity:1}to{opacity:0}}
+@keyframes lamha-route-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none}
+}

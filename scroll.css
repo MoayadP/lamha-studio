@@ -24,9 +24,9 @@
 .studio-stage.frame{min-height:72svh;padding-block:clamp(90px,16vh,160px) 25px;display:grid;align-content:center}
 .studio-copy{width:min(100%,1080px);margin-inline:auto}
 .studio-scroll .studio-copy h2{margin:clamp(16px,3vw,34px) 0;font-size:clamp(3.3rem,9vw,9rem);line-height:1.13}
-.studio-scroll .studio-copy :is(p:not(.label),.studio-cta-row){max-width:39ch;margin:30px auto 0 0;line-height:1.65}
-.studio-scroll .studio-copy .studio-cta-row{margin-block-start:18px}
-.studio-about-link{background:transparent;color:inherit;border-color:currentColor;min-height:44px}
+.studio-scroll .studio-copy p:not(.label){max-width:39ch;margin:30px auto 0 0;line-height:1.65}
+.studio-scroll .studio-copy .studio-cta-row{margin-block-start:18px;margin-block-end:clamp(28px,4vw,47px);display:flex;justify-content:flex-start}
+.studio-about-link{background:transparent;color:inherit;border-color:currentColor;min-height:54px;padding-inline:clamp(25px,3vw,42px);font-size:clamp(1.05rem,1.45vw,1.28rem)}
 .studio-about-link:hover{background:#812c2c;color:#fff;border-color:#812c2c}
 .scroll-line{display:block;color:inherit!important;overflow:hidden;padding-block:.07em .12em;margin-block:-.07em -.12em}
 .scroll-line>span,.scroll-line>em{display:block;transform:translate3d(0,var(--line-y,0%),0)}

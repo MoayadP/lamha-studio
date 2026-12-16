@@ -1,7 +1,3 @@
-/* Paint the same feathered ink as the Lamha mark, without a clickable overlay. */
-.lamha-liquid-trail{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.59}
-.plans-page>.lamha-liquid-trail{z-index:-1;opacity:.67}
-.immersive-contact>.lamha-liquid-trail{opacity:.42}
-html:is([data-site-boot],[data-board-greeting-lock],[data-room-loading]) .lamha-liquid-trail,
-body:has(.meeting-passage,.is-pointer-locked,.is-paper-zoomed,.is-screen-zoomed)>.lamha-liquid-trail{display:none}
+/* A broad, soft stain behind the plan cards. */
+.plans-page>.lamha-liquid-trail{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.lamha-liquid-trail{display:none}}

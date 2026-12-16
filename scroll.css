@@ -24,7 +24,10 @@
 .studio-stage.frame{min-height:72svh;padding-block:clamp(90px,16vh,160px) 25px;display:grid;align-content:center}
 .studio-copy{width:min(100%,1080px);margin-inline:auto}
 .studio-scroll .studio-copy h2{margin:clamp(16px,3vw,34px) 0;font-size:clamp(3.3rem,9vw,9rem);line-height:1.13}
-.studio-scroll .studio-copy p:not(.label){max-width:39ch;margin:30px auto 0 0;line-height:1.65}
+.studio-scroll .studio-copy :is(p:not(.label),.studio-cta-row){max-width:39ch;margin:30px auto 0 0;line-height:1.65}
+.studio-scroll .studio-copy .studio-cta-row{margin-block-start:18px}
+.studio-about-link{background:transparent;color:inherit;border-color:currentColor;min-height:44px}
+.studio-about-link:hover{background:#812c2c;color:#fff;border-color:#812c2c}
 .scroll-line{display:block;color:inherit!important;overflow:hidden;padding-block:.07em .12em;margin-block:-.07em -.12em}
 .scroll-line>span,.scroll-line>em{display:block;transform:translate3d(0,var(--line-y,0%),0)}
 .scroll-line{translate:var(--line-shift,0px) 0}
@@ -32,7 +35,7 @@
 .scroll-line>span i{font-style:normal;color:var(--red)}
 .studio-copy h2 em{color:var(--red);font-style:normal;width:max-content;max-width:100%}
 .studio-copy h2 em::after{display:none}
-.scroll-scenes :is(.studio-copy>p,.work .label,.contact-scene-copy){opacity:var(--copy-a,1);transform:translate3d(0,var(--copy-y,0px),0)}
+.scroll-scenes :is(.studio-copy>p,.studio-cta-row,.work .label,.contact-scene-copy){opacity:var(--copy-a,1);transform:translate3d(0,var(--copy-y,0px),0)}
 #play.play{display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,75px);padding-block:clamp(60px,9vh,105px) clamp(85px,15vh,160px);background:transparent;overflow:visible}
 #play .play-copy{width:min(100%,1080px);max-width:none;justify-self:center;display:grid;align-items:center;grid-template-columns:1.1fr 1fr;gap:0 clamp(30px,8vw,130px)}
 #play .play-copy>.label{grid-column:1/-1}
@@ -56,7 +59,7 @@
 .scroll-scenes .process-list li::after{content:'';position:absolute;inset-block-start:27px;inset-inline-start:-27px;width:7px;height:7px;border-radius:50%;background:var(--surface-process);border:1px solid #a93c43;z-index:2}
 .scroll-scenes .process-list li[data-active]::after{background:var(--red)}
 @media(max-width:900px){.scroll-cue{display:none}}
-@media(max-width:760px){.studio-stage.frame{min-height:60svh;padding-block:85px 60px}.studio-scroll .studio-copy h2{font-size:clamp(2.6rem,11vw,5rem)}.studio-scroll .studio-copy p:not(.label){margin:22px 0 0}#play .play-copy{grid-template-columns:1fr}#play .play-copy>h2{grid-row:auto}.scroll-scenes .process-list{padding-inline-start:18px}.scroll-scenes .process-list li::after{inset-inline-start:-21px}}
+@media(max-width:760px){.studio-stage.frame{min-height:60svh;padding-block:85px 60px}.studio-scroll .studio-copy h2{font-size:clamp(2.6rem,11vw,5rem)}.studio-scroll .studio-copy p:not(.label){margin:22px 0 0}.studio-scroll .studio-copy .studio-cta-row{margin-inline:0}#play .play-copy{grid-template-columns:1fr}#play .play-copy>h2{grid-row:auto}.scroll-scenes .process-list{padding-inline-start:18px}.scroll-scenes .process-list li::after{inset-inline-start:-21px}}
 @media(prefers-reduced-motion:reduce){.story-thread{display:none}.scroll-cue:hover span:after{transform:none}}
 
 .studio-copy h2 .scroll-line>span{color:inherit}

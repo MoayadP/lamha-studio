@@ -20,7 +20,7 @@ const LamhaLocale = (() => {
   'الوضع الداكن':'Dark mode','تفعيل الوضع الداكن':'Switch to dark mode','تفعيل الوضع الفاتح':'Switch to light mode',
   'نحوّل إعلانك':'We make your ads','إلى تجربة تفاعلية':'interactive',
   'إعلانات قابلة للعب، ألعاب مخصّصة، وتجارب تفاعلية.':'Playable ads, custom games, and interactive experiences.',
-  'جرّب إعلان تفاعلي':'Try a playable ad','عن لمحة':'About Lamha','لا تكتفِ بالمشاهدة.':'Don’t just watch.','شارك.':'Play.',
+  'جرّب إعلان تفاعلي':'Try a playable ad','عن لمحة':'About Lamha','من نحن':'About us','لا تكتفِ بالمشاهدة.':'Don’t just watch.','شارك.':'Play.',
   'نساعد علامتك التجارية على إشراك جمهورها في الإعلان. نبدأ بفكرة لعب بسيطة، ثم نطوّرها بالحركة والصوت بما يناسب جمهورك وقناة العرض.':'Give people a role in your campaign. We start with a simple game mechanic, then build it out with motion and sound for your audience and where they’ll play.',
   'قصة لمحة وإعلان':'The Story of Lamha and an Ad','لعبة لمحة وإعلان':'Lamha and an Ad game',
   'ابدأ اللعب':'Start game','إعلانك لا يمكن تجاهله!':"Your ad can’t be ignored!",'أعد اللعب':'Play again',

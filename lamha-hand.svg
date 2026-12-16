@@ -1,86 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="38 388 52 52"><defs><linearGradient id="wave-face-material" href="#brand-face" x1="40" y1="348" x2="65" y2="483"/>
-  <linearGradient id="wave-edge-material" href="#brand-bevel" x1="20" y1="338" x2="48" y2="484"/>
-  <path id="wave-arm-outline" d="M101.4 473.2 C77.7 480.7 63.8 461.1 59.8 435.1 C59.3 432.7 60.8 430.4 63.2 430 C65.6 429.6 67.7 431.3 68.1 433.6 C71.7 455.9 82.4 470.3 98.6 465.1 C101 464.3 103.4 465.5 104.2 467.8 C105 470.1 103.8 472.5 101.4 473.2Z"/>
-  <path id="wave-hand-outline" d="M60.2 436
-   C56.4 432.8 54.9 428.9 52.3 425.5 L46.3 419.4
-   C44.8 417.8 44.9 416.2 46.3 415.1 C47.6 414.1 49 414.5 50.3 415.6 L56.3 420.8
-   L49.4 403 C48.7 401 49.3 399.5 50.9 399 C52.4 398.5 53.8 399.4 54.5 401.2 L59.4 412.8
-   L55.5 394.7 C55.1 392.7 56 391.2 57.7 390.9 C59.3 390.6 60.6 391.6 61.1 393.5 L65 410
-   L64.4 397.3 C64.3 395.3 65.5 394.1 67.1 394.1 C68.7 394 69.8 395.2 70 396.9 L71.1 412.7
-   L73.7 404.4 C74.3 402.7 75.6 401.9 77 402.4 C78.5 402.9 79 404.3 78.6 406 L76.1 418.9
-   C75.2 428.3 72.1 433.4 68.3 436.1 C65.3 437.9 62.6 437.8 60.2 436Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="38 388 52 52">
+ <defs>
+  <linearGradient id="wave-face-material" x1="20%" y1="0%" x2="65%" y2="100%"><stop stop-color="#ff9a87"/><stop offset=".45" stop-color="#eb3e40"/><stop offset="1" stop-color="#ac2638"/></linearGradient>
+  <linearGradient id="wave-edge-material" x1="32%" y1="0%" x2="64%" y2="100%"><stop stop-color="#ffd9c8"/><stop offset="1" stop-color="#f27369"/></linearGradient>
  </defs>
- <g class="brand-greeting-arm">
-   <use href="#wave-arm-outline" transform="translate(2.43 3.60)" fill="#46111d" stroke="#46111d" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(2.16 3.20)" fill="#4d121e" stroke="#4d121e" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(1.89 2.80)" fill="#551420" stroke="#551420" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(1.62 2.40)" fill="#5d1621" stroke="#5d1621" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(1.35 2.00)" fill="#651822" stroke="#651822" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(1.08 1.60)" fill="#6e1923" stroke="#6e1923" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(0.81 1.20)" fill="#761b25" stroke="#761b25" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(0.54 0.80)" fill="#801d27" stroke="#801d27" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(0.27 0.40)" fill="#841e27" stroke="#841e27" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" fill="url(#wave-face-material)" stroke="url(#wave-edge-material)" stroke-width="1.25" stroke-linejoin="round"/>
-  <g class="brand-greeting-palm">
-   <use href="#wave-hand-outline" transform="translate(2.43 3.60)" fill="#46111d" stroke="#46111d" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(2.16 3.20)" fill="#4d121e" stroke="#4d121e" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(1.89 2.80)" fill="#551420" stroke="#551420" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(1.62 2.40)" fill="#5d1621" stroke="#5d1621" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(1.35 2.00)" fill="#651822" stroke="#651822" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(1.08 1.60)" fill="#6e1923" stroke="#6e1923" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(0.81 1.20)" fill="#761b25" stroke="#761b25" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(0.54 0.80)" fill="#801d27" stroke="#801d27" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(0.27 0.40)" fill="#841e27" stroke="#841e27" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" fill="url(#wave-face-material)" stroke="url(#wave-edge-material)" stroke-width="1.25" stroke-linejoin="round"/>
-  </g>
- </g>
-</svg><div class="brand-art"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="73 380 387 172" role="img" aria-labelledby="logo-title"><title id="logo-title">لمحة</title><defs><linearGradient id="brand-face" gradientUnits="userSpaceOnUse" x1="180" y1="387" x2="206" y2="530"><stop stop-color="#ff796e"/><stop offset=".27" stop-color="#f75350"/><stop offset=".44" stop-color="#eb3e40"/><stop offset=".88" stop-color="#eb3e40"/><stop offset="1" stop-color="#ca282e"/></linearGradient><linearGradient id="wave-edge-material" href="#brand-bevel" x1="20" y1="338" x2="48" y2="484"/>
-  <path id="wave-arm-outline" d="M101.4 473.2 C77.7 480.7 63.8 461.1 59.8 435.1 C59.3 432.7 60.8 430.4 63.2 430 C65.6 429.6 67.7 431.3 68.1 433.6 C71.7 455.9 82.4 470.3 98.6 465.1 C101 464.3 103.4 465.5 104.2 467.8 C105 470.1 103.8 472.5 101.4 473.2Z"/>
-  <path id="wave-hand-outline" d="M60.2 436
+ <path d="M60.2 436
    C56.4 432.8 54.9 428.9 52.3 425.5 L46.3 419.4
    C44.8 417.8 44.9 416.2 46.3 415.1 C47.6 414.1 49 414.5 50.3 415.6 L56.3 420.8
    L49.4 403 C48.7 401 49.3 399.5 50.9 399 C52.4 398.5 53.8 399.4 54.5 401.2 L59.4 412.8
    L55.5 394.7 C55.1 392.7 56 391.2 57.7 390.9 C59.3 390.6 60.6 391.6 61.1 393.5 L65 410
    L64.4 397.3 C64.3 395.3 65.5 394.1 67.1 394.1 C68.7 394 69.8 395.2 70 396.9 L71.1 412.7
    L73.7 404.4 C74.3 402.7 75.6 401.9 77 402.4 C78.5 402.9 79 404.3 78.6 406 L76.1 418.9
-   C75.2 428.3 72.1 433.4 68.3 436.1 C65.3 437.9 62.6 437.8 60.2 436Z"/>
- </defs>
- <g class="brand-greeting-arm">
-   <use href="#wave-arm-outline" transform="translate(2.43 3.60)" fill="#46111d" stroke="#46111d" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(2.16 3.20)" fill="#4d121e" stroke="#4d121e" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(1.89 2.80)" fill="#551420" stroke="#551420" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(1.62 2.40)" fill="#5d1621" stroke="#5d1621" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(1.35 2.00)" fill="#651822" stroke="#651822" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(1.08 1.60)" fill="#6e1923" stroke="#6e1923" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(0.81 1.20)" fill="#761b25" stroke="#761b25" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(0.54 0.80)" fill="#801d27" stroke="#801d27" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" transform="translate(0.27 0.40)" fill="#841e27" stroke="#841e27" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-arm-outline" fill="url(#wave-face-material)" stroke="url(#wave-edge-material)" stroke-width="1.25" stroke-linejoin="round"/>
-  <g class="brand-greeting-palm">
-   <use href="#wave-hand-outline" transform="translate(2.43 3.60)" fill="#46111d" stroke="#46111d" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(2.16 3.20)" fill="#4d121e" stroke="#4d121e" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(1.89 2.80)" fill="#551420" stroke="#551420" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(1.62 2.40)" fill="#5d1621" stroke="#5d1621" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(1.35 2.00)" fill="#651822" stroke="#651822" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(1.08 1.60)" fill="#6e1923" stroke="#6e1923" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(0.81 1.20)" fill="#761b25" stroke="#761b25" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(0.54 0.80)" fill="#801d27" stroke="#801d27" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" transform="translate(0.27 0.40)" fill="#841e27" stroke="#841e27" stroke-width=".45" stroke-linejoin="round"/>
-   <use href="#wave-hand-outline" fill="url(#wave-face-material)" stroke="url(#wave-edge-material)" stroke-width="1.25" stroke-linejoin="round"/>
-  </g>
- </g>
-</svg><div class="brand-art"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="73 380 387 172" role="img" aria-labelledby="logo-title"><title id="logo-title">لمحة</title><defs><linearGradient id="brand-face" gradientUnits="userSpaceOnUse" x1="180" y1="387" x2="206" y2="530"><stop stop-color="#ff796e"/><stop offset=".27" stop-color="#f75350"/><stop offset=".44" stop-color="#eb3e40"/><stop offset=".88" stop-color="#eb3e40"/><stop offset="1" stop-color="#ca282e"/></linearGradient></defs><path d="M60.2 436
+   C75.2 428.3 72.1 433.4 68.3 436.1 C65.3 437.9 62.6 437.8 60.2 436Z" transform="translate(2 2)" fill="#46111D"/>
+ <path d="M60.2 436
    C56.4 432.8 54.9 428.9 52.3 425.5 L46.3 419.4
    C44.8 417.8 44.9 416.2 46.3 415.1 C47.6 414.1 49 414.5 50.3 415.6 L56.3 420.8
    L49.4 403 C48.7 401 49.3 399.5 50.9 399 C52.4 398.5 53.8 399.4 54.5 401.2 L59.4 412.8
    L55.5 394.7 C55.1 392.7 56 391.2 57.7 390.9 C59.3 390.6 60.6 391.6 61.1 393.5 L65 410
    L64.4 397.3 C64.3 395.3 65.5 394.1 67.1 394.1 C68.7 394 69.8 395.2 70 396.9 L71.1 412.7
    L73.7 404.4 C74.3 402.7 75.6 401.9 77 402.4 C78.5 402.9 79 404.3 78.6 406 L76.1 418.9
-   C75.2 428.3 72.1 433.4 68.3 436.1 C65.3 437.9 62.6 437.8 60.2 436Z" transform="translate(2 2)" fill="#46111D"/><path d="M60.2 436
-   C56.4 432.8 54.9 428.9 52.3 425.5 L46.3 419.4
-   C44.8 417.8 44.9 416.2 46.3 415.1 C47.6 414.1 49 414.5 50.3 415.6 L56.3 420.8
-   L49.4 403 C48.7 401 49.3 399.5 50.9 399 C52.4 398.5 53.8 399.4 54.5 401.2 L59.4 412.8
-   L55.5 394.7 C55.1 392.7 56 391.2 57.7 390.9 C59.3 390.6 60.6 391.6 61.1 393.5 L65 410
-   L64.4 397.3 C64.3 395.3 65.5 394.1 67.1 394.1 C68.7 394 69.8 395.2 70 396.9 L71.1 412.7
-   L73.7 404.4 C74.3 402.7 75.6 401.9 77 402.4 C78.5 402.9 79 404.3 78.6 406 L76.1 418.9
-   C75.2 428.3 72.1 433.4 68.3 436.1 C65.3 437.9 62.6 437.8 60.2 436Z" fill="url(#wave-face-material)" stroke="url(#wave-edge-material)" stroke-width="1.25" stroke-linejoin="round"/></svg>
+   C75.2 428.3 72.1 433.4 68.3 436.1 C65.3 437.9 62.6 437.8 60.2 436Z" fill="url(#wave-face-material)" stroke="url(#wave-edge-material)" stroke-width="1.25" stroke-linejoin="round"/>
+</svg>

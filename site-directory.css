@@ -1,0 +1,20 @@
+/* The same page index in all four existing footers. */
+.site-directory{
+ display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(13px,3vw,39px);
+ text-align:start;font-size:clamp(.875rem,1vw,1.025rem);font-weight:700;
+}
+.site-directory a{
+ display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;
+ color:inherit;text-decoration:none;text-underline-offset:.35em;
+}
+.site-directory a:is(:hover,:focus-visible,[aria-current=page]){text-decoration:underline;text-decoration-color:#eb3e40}
+.site-directory a:focus-visible{outline:2px solid #eb3e40;outline-offset:3px}
+.lamha-footer .site-directory{padding-block-end:clamp(12px,2.4vw,25px);margin-block-end:clamp(13px,2.1vw,25px);border-block-end:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent)}
+.about-footer>.site-directory{flex:1 1 270px;justify-content:flex-end}
+.room-footer>.site-directory{gap:4px clamp(10px,2.45vw,32px)}
+@media(max-width:600px){
+ .about-footer>.site-directory{justify-content:flex-start}
+ .immersive-contact .room-footer>.site-directory{display:grid;grid-template-columns:repeat(2,max-content);gap:0 12px}
+ .immersive-contact .room-footer>.site-directory a{min-height:32px}
+ .immersive-contact .room-footer>a{font-size:.77rem}
+}

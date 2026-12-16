@@ -165,3 +165,9 @@ html[dir=rtl] .plans-step svg{scale:-1 1}
  .plans-rail{scroll-snap-type:x proximity;scrollbar-width:none}
  .plans-rail :is(.plans-intro,.plan-card){scroll-snap-align:start}
 }
+
+/* Keep the trace below the cards; it never becomes a click target. */
+html:has(body.plans-page),body.plans-page{background:#080808}
+body.plans-page{isolation:isolate;color-scheme:dark;--base:#080808;--paper:#f8eae0;--muted:#dbbdba;--border:#694749;--panel:#231a1a;--brand:#eb3e40;--accent:#ffa68d;--art:#351d20}
+.plans-pointer-trace{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.plans-pointer-trace{display:none}}

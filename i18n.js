@@ -171,6 +171,7 @@ const LamhaLocale = (() => {
   "أخبرنا عن مشروعك":"Tell us about your project"
  });
  Object.assign(en, {'معرض الخطط':'Plans gallery','مرّر أفقياً لاستكشاف الخطط':'Scroll sideways to explore the plans','السابق':'Previous','التالي':'Next'});
+ Object.assign(en, {'صفحات الموقع':'Site pages'});
  Object.freeze(en);
  const browser=typeof document!=='undefined';
  const root=browser?document.documentElement:null;

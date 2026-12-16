@@ -19,7 +19,7 @@
   @media(prefers-reduced-motion:reduce){#room-loader .room-load-track::before{animation:none;margin:auto}}
 </style>
 <noscript><style>html[data-room-loading]{overflow:auto}html[data-room-loading] #room-loader{display:none}html[data-room-loading] body > :is(header,main,footer){visibility:visible}</style></noscript>
-<link rel="stylesheet" href="../meeting-door.css?v=dense-mesh"><link rel="stylesheet" href="../contact/room-entry.css?v=1"><script src="../contact/room-entry.js?v=1"></script>
+<link rel="stylesheet" href="../meeting-door.css?v=dense-mesh"><link rel="stylesheet" href="../contact/room-entry.css?v=center"><script src="../contact/room-entry.js?v=center"></script>
 <script>
   (() => {
     try{
@@ -53,15 +53,10 @@
 <link rel="stylesheet" href="../contact/room-palette.css?v=1">
 <script defer src="../contact/room.js?v=walk-clearance"></script>
 <script type="module" src="../contact/room-3d.js?v=dense-mesh"></script>
-<link rel="stylesheet" href="../button-motion.css?v=1"><script defer src="../button-motion.js?v=1"></script><link rel="stylesheet" href="../page-flow.css?v=1"><script src="../page-flow.js?v=1"></script><link rel="stylesheet" href="../lamha-cursor.css?v=pointing"><link rel="stylesheet" href="../site-directory.css?v=1"></head>
+<link rel="stylesheet" href="../button-motion.css?v=1"><script defer src="../button-motion.js?v=1"></script><link rel="stylesheet" href="../page-flow.css?v=1"><script src="../page-flow.js?v=1"></script><link rel="stylesheet" href="../lamha-cursor.css?v=pointing"><link rel="stylesheet" href="../site-directory.css?v=1"><script defer src="../liquid.js?v=liquid-trail"></script><link rel="stylesheet" href="../liquid-trail.css?v=1"><script defer src="../liquid-trail.js?v=1"></script></head>
 <body class="immersive-contact">
 <div id="room-loader" role="progressbar" aria-label="جارٍ تحميل غرفة الاجتماعات"><span class="room-load-track" aria-hidden="true"></span></div>
-<div class="meeting-entry room-arrival" id="room-arrival" aria-hidden="true" hidden>
-  <div class="meeting-door-bay">
-    <div class="meeting-lamp"><span></span></div>
-    <div class="meeting-door"><span class="meeting-door-frame"><span class="meeting-door-view"></span><span class="meeting-door-leaf"><span class="meeting-door-plaque" dir="auto">غرفة الاجتماعات</span><span class="meeting-door-handle"></span></span></span></div>
-  </div>
-</div>
+<div class="room-arrival" id="room-arrival" aria-hidden="true" hidden></div>
 <header class="room-header">
   <a href="../" data-locale-link aria-label="الصفحة الرئيسية"><img src="../logo.svg" alt="لمحة" width="72" height="32"></a>
   <nav aria-label="القائمة الرئيسية">

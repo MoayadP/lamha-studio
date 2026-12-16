@@ -92,12 +92,12 @@ const LamhaLiquid = (() => {
 
  // The drops contribute to one density layer. Feathered kernels make the
  // overlapping bodies merge before any colour is applied.
- function brush(weight=1){
+ function brush(weight=1,rgb='255,255,255'){
   const c=document.createElement('canvas');c.width=c.height=64;
   const g=c.getContext('2d');
   const radial=g.createRadialGradient(32,32,0,32,32,31.5);
   for(const [offset,strength] of [[0,1],[.25,.84],[.53,.51],[.76,.20],[.91,.042],[1,0]]){
-   radial.addColorStop(offset,'rgba(255,255,255,'+(strength*weight)+')');
+   radial.addColorStop(offset,'rgba('+rgb+','+(strength*weight)+')');
   }
   g.fillStyle=radial;g.fillRect(0,0,64,64);return c;
  }
@@ -213,6 +213,6 @@ const LamhaLiquid = (() => {
   return {input,release,clear};
  }
 
- return {heading,unproject,makeInk,mount};
+ return {heading,unproject,makeInk,brush,mount};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=LamhaLiquid;

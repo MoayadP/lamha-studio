@@ -1,0 +1,15 @@
+/* The same warm threshold and room still as the home page's door. */
+html[data-room-arriving] #room-loader{display:none!important}
+#room-arrival[hidden]{display:none!important}
+#room-arrival{
+ position:fixed;inset:0;z-index:90;min-height:0;
+ --meeting-neon:1;
+ border:0;
+}
+#room-arrival .meeting-lamp{min-height:34px}
+#room-arrival .meeting-lamp span{background:#ffdfad;border-color:#ffe8ce;box-shadow:0 0 10px #ffae67,0 0 24px #ff8667}
+#room-arrival .meeting-door{width:clamp(146px,33vw,222px);width:min(clamp(146px,33vw,222px),45svh)}
+#room-arrival[data-room-ready]{animation:room-threshold-in .17s ease-out both}
+@keyframes room-threshold-in{from{opacity:0}to{opacity:1}}
+.room-arrival-passage[data-room-fade]{opacity:0;transition:opacity .2s ease-out;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#room-arrival{display:none!important}}

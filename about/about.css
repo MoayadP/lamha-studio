@@ -8,7 +8,7 @@ button{color:inherit;font:inherit;cursor:pointer}[hidden]{display:none!important
 .about-header{z-index:5;position:absolute;inset:0 var(--gutter) auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .about-header nav,.about-footer{display:flex;align-items:center;justify-content:space-between;gap:clamp(15px,3vw,38px)}
 .about-header nav a,.about-language{font-size:.92rem;font-weight:700}
-.about-wordmark img{display:block;width:68px;height:auto}
+.about-header nav{margin-inline-start:auto}
 .about-language{background:#25191d;border:1px solid #76484d;border-radius:999px;padding:.62rem .85rem}
 .about-header a:hover,.about-footer a:hover,.about-language:hover{color:#ffb6a2}
 .about-skip{position:fixed;z-index:10;inset:.6rem auto auto 1rem;transform:translateY(-160%);background:var(--cream);color:#28151e;padding:.7rem 1rem;border-radius:.35rem}
@@ -81,7 +81,6 @@ button{color:inherit;font:inherit;cursor:pointer}[hidden]{display:none!important
 .journey-chapters a[aria-current],.journey-chapters a:hover{background:#ffdbc8;color:#4a2228}
 @media(max-width:700px){
  .about-header{min-height:66px}
- .about-wordmark img{width:57px}
  .about-header nav a,.about-language{font-size:.84rem}
  .has-journey .journey{height:550svh}
  .journey-chapters a:not(.journey-restart){width:34px;height:42px}

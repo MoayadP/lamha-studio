@@ -1,0 +1,46 @@
+html[lang="en"]:not([data-locale-ready]) body{visibility:hidden}
+.locale-switch[hidden]{display:none}
+.locale-switch{min-height:44px;padding:0 12px;border:1px solid currentColor;border-radius:100px;background:#1a141a66;color:inherit;font-size:.81rem;font-weight:700;line-height:1;white-space:nowrap}
+.locale-switch:hover{background:#eb3e402b}
+.locale-switch[lang="ar"]{font-family:Almarai,Arial,sans-serif}
+.locale-hero{position:absolute;inset-block-start:clamp(18px,3.8vh,45px);--locale-inset:var(--margin);z-index:7;color:var(--ink);background:var(--paper)}
+.billboard-morph[data-board-state="revealing"] :is(.locale-hero,.lamha-sound,.lamha-sound-status){opacity:0;visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ .billboard-morph[data-board-state="open"] :is(.locale-hero,.lamha-sound){animation:controls-after-billboard 180ms ease-out both}
+}
+@keyframes controls-after-billboard{from{opacity:0}to{opacity:1}}
+html[dir="ltr"] .locale-hero{left:var(--locale-inset)}
+html[dir="rtl"] .locale-hero{right:var(--locale-inset)}
+[data-theme="dark"] .locale-hero{color:#f2ebe3;background:#221a1ca6}
+.footer-links{display:flex;align-items:center;gap:clamp(8px,2.4vw,25px)}
+html[lang="en"]{font-family:"Helvetica Neue",Arial,sans-serif}
+html[lang="en"] :is(h1,h2,h3){letter-spacing:-.05em;line-height:1.04}
+html[lang="en"] .label{letter-spacing:.09em}
+html[lang="en"] .hero h1{font-size:clamp(2.35rem,5.7vw,6.35rem)}
+html[lang="en"] .studio-copy h2{font-size:clamp(2.4rem,6.6vw,6.3rem)}
+html[lang="en"] .feature-layout .feature-head h2{font-size:clamp(2.35rem,6.05vw,6.65rem)}
+html[lang="en"] #feature-thread-origin{white-space:nowrap}
+html[lang="en"] .billboard-cue{max-width:calc(100vw - 28px);width:max-content;white-space:normal;text-align:center;line-height:1.24}
+html[lang="en"] .billboard-cue span{flex:none}
+html[lang="en"] .feature-movie-frame{transform:rotate(4deg)}
+html[lang="en"] .feature-movie-stack::before{transform:translate(-11%,1%) rotate(-9deg)}
+html[lang="en"] .feature-movie-stack::after{transform:translate(-5%,-1%) rotate(-3deg)}
+html[lang="en"] .encounter-hud{direction:ltr}
+html[lang="en"] :is(.encounter-skip-row,.encounter-footer .encounter-actions){direction:ltr}
+html[lang="en"] #play .encounter-finish h3{max-width:15ch;font-size:clamp(2.05rem,6.2vw,6.6rem);line-height:1.03}
+html[lang="en"] #services .deck-heading h2{font-size:clamp(2.05rem,min(5.4vw,8.35svh),6.1rem);line-height:1.04}
+html[lang="en"] #services .service-text h3{font-size:clamp(1.46rem,min(3.55vw,6svh),3.25rem)}
+html[lang="en"] .studio-deck .deck-contact h2{font-size:clamp(3.25rem,8vw,8.3rem);line-height:1.02}
+html[lang="en"] #brief .dialog-top h2{font-size:clamp(1.7rem,5vw,2.5rem)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html[lang="en"] .feature-movie:is(:hover,:focus-within) .feature-movie-frame{transform:translate(5px,-9px) rotate(1.5deg) scale(1.025)}
+ html[lang="en"] .feature-movie:is(:hover,:focus-within) .feature-movie-stack::after{transform:translate(-8%,-2%) rotate(-5deg)}
+ html[lang="en"] .feature-movie:is(:hover,:focus-within) .feature-movie-stack::before{transform:translate(-15%,1%) rotate(-11deg)}
+}
+@media(max-width:760px){
+ .hero nav{padding-inline-start:75px;justify-content:flex-end;column-gap:9px;row-gap:5px}
+ .locale-hero{--locale-inset:12px;padding-inline:9px}
+ html[lang="en"] .hero h1{font-size:clamp(2.2rem,7.8vw,3.75rem)!important}
+ html[lang="en"] .feature-layout .feature-head h2{font-size:clamp(2.45rem,9.3vw,4.5rem)}
+ html[lang="en"] #services .deck-heading h2{font-size:clamp(1.85rem,8vw,3rem)}
+}

@@ -1,0 +1,12 @@
+/* Match the live room to the still during the push through the doorway.
+   Grade the scene only, not the overlaid navigation, controls or loading bar. */
+:root{--room-saturation:.85}
+.meeting-room-canvas,
+.meeting-door-view,
+.meeting-passage::before,
+html[data-room-loading][data-room-passage] #room-loader::before{
+ filter:saturate(var(--room-saturation))
+}
+.immersive-contact .meeting-table{
+ filter:saturate(calc(.88 * var(--room-saturation))) brightness(.89)
+}

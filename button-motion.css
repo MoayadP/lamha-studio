@@ -1,0 +1,84 @@
+/* One set of interactions, without changing layout or hit boxes. */
+[data-motion-surface]{
+ isolation:isolate;
+ --button-fill:color-mix(in srgb,currentColor 19%,transparent);
+ --button-hover-text:currentColor;
+ --button-speed:390ms;
+ --button-ease:cubic-bezier(.22,.74,.22,1);
+}
+[data-motion-static]{position:relative}
+[data-motion-surface]>lamha-ink{
+ position:absolute;display:block;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:var(--button-fill);clip-path:circle(0% at var(--button-entry-x,50%) var(--button-entry-y,50%));
+ transition:clip-path var(--button-speed) var(--button-ease);
+}
+lamha-roll{
+ position:relative;display:inline-grid;vertical-align:middle;overflow:hidden;
+ padding-block:.13em;margin-block:-.13em;pointer-events:none
+}
+lamha-roll>lamha-word{
+ display:block;grid-area:1/1;transition:transform var(--button-speed) var(--button-ease);
+ color:inherit
+}
+lamha-roll>lamha-word[aria-hidden]{
+ color:var(--button-hover-text);transform:translateY(-132%)
+}
+[data-motion-surface]>svg{transition:translate var(--button-speed) var(--button-ease)}
+[data-motion-control]:is([data-motion-hot],:focus-visible):not(:disabled,[aria-disabled="true"]) :is(lamha-ink){
+ clip-path:circle(145% at var(--button-entry-x,50%) var(--button-entry-y,50%))
+}
+[data-motion-control]:is([data-motion-hot],:focus-visible):not(:disabled,[aria-disabled="true"]) lamha-word:not([aria-hidden]){transform:translateY(132%)}
+[data-motion-control]:is([data-motion-hot],:focus-visible):not(:disabled,[aria-disabled="true"]) lamha-word[aria-hidden]{transform:translateY(0)}
+[data-motion-control]:is([data-motion-hot],:focus-visible):not(:disabled,[aria-disabled="true"])>svg{translate:0 -2px}
+
+/* Light, pill-shaped CTAs use the darker Lamha fill and return to cream. */
+:is(.pill,.encounter-button,.plan-proceed,.scene-brief-button,.chapter-cta)[data-motion-surface]{
+ --button-fill:#822e40;--button-hover-text:#fff5ec
+}
+.hero .hero-side .pill[data-motion-surface]:hover,
+[data-theme="dark"] .hero .hero-side .pill[data-motion-surface]:hover,
+:is(.encounter-button,.plan-proceed,.scene-brief-button,.chapter-cta)[data-motion-surface]:hover{
+ background:#fff0e4;color:#341c24;border-color:#fff0e4
+}
+:is(.pill,.encounter-button,.plan-proceed,.scene-brief-button,.chapter-cta)[data-motion-surface]:is([data-motion-hot],:focus-visible)>svg{color:#fff5ec}
+.hero .hero-side .pill[data-motion-surface]{
+ background:#fff0e4;color:#341c24;border-color:#fff0e4
+}
+.pill[data-motion-surface]:hover,.pill[data-motion-surface]:active{translate:0}
+[data-motion-control]:focus-visible{outline:2px solid #e66c66;outline-offset:4px}
+/* Keep a non-motion hover treatment for people who reduce animations. */
+@media(prefers-reduced-motion:reduce){
+ [data-motion-surface]>lamha-ink{transition:none}
+ [data-motion-control] lamha-roll>lamha-word{transition:none}
+ [data-motion-control]:is([data-motion-hot],:focus-visible)>svg{transition:none;translate:none}
+}
+@media(forced-colors:active){
+ [data-motion-surface]>lamha-ink,lamha-roll>lamha-word[aria-hidden]{display:none}
+ [data-motion-control] lamha-roll>lamha-word:not([aria-hidden]){transform:none!important}
+}
+
+/* These three hero links keep their quiet outline only while engaged.
+   Draw the perimeter without changing the box or clipping the rolling label. */
+@property --lamha-border-progress{
+ syntax:"<angle>";
+ inherits:false;
+ initial-value:0deg
+}
+.hero nav>a[data-motion-control]{
+ position:relative;border:1px solid transparent;border-radius:999px;padding:.42em .88em
+}
+.hero nav>a[data-motion-control]::after{
+ content:"";position:absolute;inset:-1px;z-index:2;border-radius:inherit;pointer-events:none;padding:1px;
+ --lamha-border-progress:0deg;
+ color:inherit;opacity:0;
+ background:conic-gradient(from -90deg,currentColor var(--lamha-border-progress),transparent var(--lamha-border-progress));
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ transition:--lamha-border-progress .42s cubic-bezier(.27,.75,.32,1),opacity .24s ease
+}
+.hero nav>a[data-motion-control]:is([data-motion-hot],:focus-visible)::after{--lamha-border-progress:360deg;opacity:.72}
+@media(max-width:450px){.hero nav>a[data-motion-control]{padding:.35em .62em}}
+@media(prefers-reduced-motion:reduce){.hero nav>a[data-motion-control]::after{transition:none}}
+@media(forced-colors:active){
+ .hero nav>a[data-motion-control]::after{display:none}
+ .hero nav>a[data-motion-control]:is([data-motion-hot],:focus-visible){border-color:LinkText}
+}

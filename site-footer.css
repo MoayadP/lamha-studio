@@ -1,0 +1,28 @@
+.lamha-footer{
+ --lf-base:#181314;--lf-text:#f9eee6;--lf-muted:#ddc8c0;--lf-line:#ffffff29;--lf-accent:#ffa68d;
+ display:block;margin:0;padding:0;border:0;border-block-start:1px solid var(--lf-line);color:var(--lf-text);background:var(--lf-base);
+}
+:root[data-theme=light] .lamha-footer{--lf-base:#f1e4dc;--lf-text:#321d23;--lf-muted:#624448;--lf-line:#58262e31;--lf-accent:#992c39}
+.lamha-footer-inner{width:min(90%,1240px);margin-inline:auto}
+.lamha-footer-grid{display:grid;grid-template-columns:1.22fr 1fr 1fr 1.05fr;gap:clamp(14px,2.4vw,32px);align-items:start;padding-block:clamp(30px,4.2vw,57px) clamp(22px,3.2vw,40px)}
+.lamha-footer-brand{display:grid;justify-items:start;align-content:start;gap:.38rem}
+.lamha-footer-brand img{display:block;width:78px;height:40px;object-fit:contain;object-position:center}
+.lamha-footer-brand p{margin:0;color:var(--lf-muted);line-height:1.55;max-width:28ch}
+.lamha-footer-brand p:first-of-type{font-size:1.12rem;font-weight:800;color:var(--lf-text)}
+.lamha-footer-column{display:grid;align-content:start;justify-items:start;gap:.55rem;min-width:0;font-size:.95rem;line-height:1.45}
+.lamha-footer .lamha-footer-column .lamha-footer-title{display:flex;align-items:center;gap:.5rem;margin:0 0 .45rem;font-size:1.05rem;font-weight:800;line-height:1.4;letter-spacing:normal;color:var(--lf-text)}
+.lamha-footer-column svg{box-sizing:content-box;padding:6px;border:1px solid var(--lf-line);border-radius:8px;width:17px;height:17px;fill:none;stroke:var(--lf-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lamha-footer a{width:fit-content;color:var(--lf-text);text-decoration:none;border:0}
+.lamha-footer a:hover{text-decoration:underline;text-underline-offset:.25em;color:var(--lf-accent)}
+.lamha-footer a:focus-visible,.lamha-footer button:focus-visible{outline:2px solid var(--lf-accent);outline-offset:3px}
+.lamha-footer-column a span,.lamha-footer small,.lamha-footer-social-draft{color:var(--lf-muted);font-size:.875rem}
+.lamha-footer-column bdi{font-variant-numeric:tabular-nums}
+.lamha-footer-social-draft{display:grid;gap:.35rem;justify-items:start}
+.lamha-footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;border-block-start:1px solid var(--lf-line);padding:17px 0 21px;color:var(--lf-muted);font-size:.875rem}
+.lamha-footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.lamha-footer .lamha-footer-locale{border:1px solid var(--lf-line);border-radius:100px;padding:.3rem .8rem;background:transparent;color:var(--lf-text);font:inherit;cursor:pointer}
+.lamha-footer .lamha-footer-locale:hover{border-color:var(--lf-accent)}
+@media(max-width:910px){.lamha-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media(max-width:470px){.lamha-footer-grid{gap:26px 15px}.lamha-footer-brand{grid-column:1/-1}.lamha-footer-column:last-child{grid-column:1/-1}.lamha-footer-column{font-size:.9rem}}
+
+@media(min-width:911px){.lamha-footer-column{padding-inline-start:clamp(11px,1.5vw,20px);border-inline-start:1px solid var(--lf-line)}}

@@ -1,0 +1,226 @@
+/* Keep the existing safe insets for the skip link and audio control. */
+:root{--bezel-rail:clamp(15px,1.68vw,27px);--bezel-cap:clamp(17px,1.84vw,30px)}
+@media(max-width:760px),(max-height:520px){:root{--bezel-rail:9px;--bezel-cap:11px}}
+.skip:focus{z-index:21;inset-block-start:var(--bezel-cap);inset-inline-start:var(--bezel-rail)}
+
+.billboard-scene, .billboard-poster, .billboard-cue, .billboard-label, #lamha-open { display: none; }
+
+ .billboard-morph .billboard-scene:not([hidden]){
+ display:block;position:absolute;inset:0 0 auto;height:var(--look-height,100svh);
+ pointer-events:none;z-index:0;transform-origin:0 0;
+}
+.billboard-morph[data-board-state="revealing"] .billboard-scene{will-change:transform,opacity}
+.billboard-surround,.billboard-photo,.billboard-street-shade{position:absolute;inset:0}
+.billboard-surround{
+ --opening-left:var(--board-x,0px);--opening-right:calc(100% - var(--board-r,0px));
+ --opening-top:var(--board-t,0px);--opening-bottom:calc(var(--opening-top) + var(--board-h,0px));
+ --billboard-photo:url("./billboard-street-wide.webp");
+ clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,
+   var(--opening-left) var(--opening-top),var(--opening-left) var(--opening-bottom),
+   var(--opening-right) var(--opening-bottom),var(--opening-right) var(--opening-top),
+   var(--opening-left) var(--opening-top),0 0);
+}
+.billboard-photo{
+ background:
+   var(--billboard-photo) var(--photo-x,center) var(--photo-y,center) / var(--photo-w,cover) var(--photo-h,auto) no-repeat,
+   linear-gradient(180deg,#243d50,#192127 47%,#191519);
+}
+/* The base photo stays sharp; only the areas beside the frame use this defocused copy. */
+.billboard-street-depth,.billboard-street-shade{
+ --street-sides:linear-gradient(to right,#000 0,
+   #000 calc(var(--board-cx) - var(--focus-soft)),
+   transparent calc(var(--board-cx) - var(--focus-sharp)),
+   transparent calc(var(--board-cx) + var(--focus-sharp)),
+   #000 calc(var(--board-cx) + var(--focus-soft)),#000 100%);
+}
+.billboard-street-depth{
+ --street-band:linear-gradient(to bottom,transparent var(--street-y0),#000 var(--street-y1),
+   #000 var(--street-y2),transparent var(--street-y3));
+ -webkit-mask-image:var(--street-sides),var(--street-band);
+ mask-image:var(--street-sides),var(--street-band);
+ -webkit-mask-composite:source-in;
+ mask-composite:intersect;
+ filter:blur(5px) brightness(.79);
+ opacity:1;
+}
+.billboard-street-shade{
+ background:radial-gradient(ellipse at var(--board-cx) 46%,transparent 22%,#100c1780 100%);
+ -webkit-mask-image:var(--street-sides);
+ mask-image:var(--street-sides);
+ opacity:.7;
+}
+@media(max-aspect-ratio:4/5){
+ .billboard-surround{--billboard-photo:url("./billboard-street-tall.webp")}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-site-boot]) .billboard-street-depth{animation:street-camera-focus 2.45s cubic-bezier(.36,.22,.28,1) both}
+ html:not([data-site-boot]) .billboard-street-shade{animation:street-vignette 2.45s ease-out both}
+}
+@keyframes street-camera-focus{from{opacity:0}to{opacity:1}}
+@keyframes street-vignette{from{opacity:.15}to{opacity:.7}}
+
+/* A printed poster lives inside the photographed glass, never as a new frame. */
+.billboard-morph:not([data-board-state="open"]) .billboard-poster{
+ display:block;position:absolute;z-index:1;pointer-events:none;overflow:hidden;
+ left:var(--board-x);right:var(--board-r);top:var(--board-t);height:var(--board-h);
+ container-type:inline-size;text-align:center;color:var(--poster-ink,#322120);
+ background:transparent;
+}
+.billboard-poster p{position:absolute;margin:0;inset-inline:6%;line-height:1.28}
+.billboard-poster-kicker{top:12%;color:#634748;font-weight:700;font-size:clamp(10px,6.1cqw,22px)}
+.billboard-poster-logo{position:absolute;width:76%;height:auto;inset-inline-start:12%;top:43.5%;transform:translateY(-50%);filter:drop-shadow(2px 3px #801e2b) drop-shadow(0 6px 6px #160c1566)}
+.billboard-poster-copy{top:65%;font-size:clamp(16px,11cqw,43px);font-weight:800;text-wrap:balance}
+.billboard-poster-copy :is(span,strong){display:block;font-weight:800}
+.billboard-poster-copy strong{color:#a12739}
+[data-theme="dark"] .billboard-poster{--poster-ink:#fff3e7}
+[data-theme="dark"] .billboard-poster-kicker{color:#e1c4b8}
+[data-theme="dark"] .billboard-poster-copy strong{color:#ff8078}
+html[dir=ltr] .billboard-poster-copy{font-size:clamp(13px,9.1cqw,40px);line-height:1.17}
+.billboard-morph #brand { animation:none }
+.billboard-morph[data-board-state="sign"] #brand,.billboard-morph[data-board-state="revealing"] #brand{opacity:0}
+.billboard-morph[data-board-state="sign"] #brand{visibility:hidden}
+/* Prevent a flash of the headline while the transition is being prepared. */
+.billboard-morph[data-board-state="sign"] .hero .hero-bottom,
+.billboard-morph[data-board-state="sign"] .hero nav { opacity: 0; }
+.billboard-morph[data-board-state="sign"] .hero .hero-bottom,
+.billboard-morph[data-board-state="sign"] .hero nav,
+.billboard-morph:not([data-board-state="open"]) .hero .scroll-cue,
+.billboard-morph:not([data-board-state="open"]) .site-progress {
+  visibility: hidden;
+}
+.billboard-morph #lamha-open {
+  display: block;
+  position: absolute;
+  top: var(--board-distance);
+  width: 1px;
+  height: 1px;
+}
+.billboard-morph:not([data-board-state="open"]) .billboard-cue {
+  position: absolute;
+  z-index: 3;
+  top: var(--board-cue-y);
+  left: var(--board-cx,50%);
+  transform: translateX(-50%);
+  color: #fff4ea;
+  text-shadow:0 1px 3px #160e12,0 0 9px #160e12;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  text-align: center;
+  line-height: 1.24;
+  font-size: clamp(.95rem, 1.2vw, 1.05rem);
+  opacity: var(--board-cue-a,1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .billboard-morph:not([data-board-state="open"]) .billboard-cue {
+    animation: billboard-cue-float 2.45s ease-in-out infinite;
+  }
+}
+@keyframes billboard-cue-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+.billboard-morph[data-board-state="revealing"] .billboard-cue { pointer-events: none; }
+[data-theme="dark"].billboard-morph:not([data-board-state="open"]) .billboard-cue { color: #f2ebe3; }
+.billboard-cue span {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  rotate: 45deg;
+  margin-top: -3px;
+}
+@media (forced-colors: active) {
+  .billboard-scene, .billboard-poster, .billboard-cue, .billboard-label { display: none !important; }
+}
+
+@supports (scrollbar-gutter: stable) {
+  html.billboard-morph { scrollbar-gutter: stable; }
+}
+html.billboard-morph:is(:not([data-board-state="open"]),[data-board-greeting-lock]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scroll-behavior: auto;
+}
+.billboard-morph:is(:not([data-board-state="open"]),[data-board-greeting-lock]) .hero {
+  touch-action: pan-x pinch-zoom;
+}
+.billboard-morph:not([data-board-state="open"]) .story-thread {
+  opacity: 0;
+}
+html.billboard-morph:not([data-board-state="open"]) { overflow-anchor: none; }
+
+#brand .brand-greeting {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.billboard-morph[data-board-greeting] #brand .brand-art { z-index: 1; }
+.billboard-morph[data-board-greeting] #brand .brand-greeting {
+  display: block;
+}
+.brand-greeting-arm {
+  opacity: 0;
+  transform-origin: 100px 469px;
+  animation: lamha-greet 2.22s .52s both;
+}
+.brand-greeting-palm {
+  transform-origin: 64px 434px;
+  animation: lamha-wave 2.22s .52s both;
+}
+@keyframes lamha-greet {
+  0% { opacity:0; transform:rotate(-30deg) scale(.08); }
+  21%, 76% { opacity:1; transform:rotate(0) scale(1); }
+  100% { opacity:0; transform:rotate(-24deg) scale(.1); }
+}
+@keyframes lamha-wave {
+  0%, 19%, 83%, 100% { transform:rotate(0); }
+  29%, 50%, 70% { transform:rotate(-19deg); }
+  39%, 60% { transform:rotate(17deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-greeting-arm { animation: lamha-greet-still 2.22s .52s both; }
+  .brand-greeting-palm { animation: none; }
+}
+@keyframes lamha-greet-still {
+  0%, 100% { opacity:0; }
+  21%, 76% { opacity:1; }
+}
+@media (forced-colors: active) {
+  .billboard-morph[data-board-greeting] #brand .brand-greeting { display:none; }
+}
+
+html[data-board-reload] { scroll-behavior: auto; }
+
+/* The opening billboard is a print, not yet the interactive site. */
+.billboard-morph:not([data-board-state="open"]) .brand-art { transform: none; }
+.billboard-morph:not([data-board-state="open"]) #fluid-surface { visibility: hidden; }
+
+
+.billboard-morph:not([data-board-state="open"]) .billboard-label {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  top: max(8px, calc(var(--board-t, 55px) - 62px));
+  left: var(--board-cx,50%);
+  transform: translateX(-50%);
+  color: #fff;
+  text-shadow: 0 1px 5px #171313b3;
+  font-size: clamp(1rem, 1.65vw, 1.3rem);
+  font-weight: 750;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+[data-theme="light"] .billboard-label {
+  text-shadow: 0 1px 2px #332925, 0 0 6px #332925a6;
+}

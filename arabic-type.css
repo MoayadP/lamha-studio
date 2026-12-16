@@ -1,0 +1,10 @@
+/* Extra room for Almarai's dots, shadda and descenders between display lines. */
+html[lang=ar][dir=rtl] :is(h1,h2){line-height:1.24;letter-spacing:normal}
+html[lang=ar][dir=rtl] :is(h3,.feature-titlecard strong,.visual strong){line-height:1.28;letter-spacing:normal}
+html[lang=ar][dir=rtl] #play .play-copy>h2{line-height:1.24}
+html[lang=ar][dir=rtl] .scroll-line{padding-block:.13em .16em;margin-block:-.10em -.12em}
+html[lang=ar][dir=rtl] .feature-layout .feature-head h2{line-height:1.23;font-size:clamp(2.6rem,6.45vw,7.05rem)}
+html[lang=ar][dir=rtl] .service-tabs button span{line-height:1.33}
+@media(max-width:760px){
+ html[lang=ar][dir=rtl] .feature-layout .feature-head h2{font-size:clamp(2.35rem,9.65vw,4.6rem)}
+}

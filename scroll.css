@@ -1,0 +1,62 @@
+/* One continuous scene after the hero. All visible motion follows native scroll. */
+:root{--surface-story:#f2ebe3;--surface-process:#f2ebe3;--surface-work:#e8e0d8}
+:root[data-theme=dark]{--surface-story:#161413;--surface-process:#1a1817;--surface-work:#201c1c}
+.scroll-scene{position:relative;isolation:isolate}
+.scroll-journey{position:relative;isolation:isolate;overflow:clip;display:flow-root}
+.scroll-story{position:relative;background:var(--surface-story);display:flow-root}
+.scroll-story>.scroll-scene{z-index:2}
+.hero h1 #thread-origin{display:inline-block;width:.218em;height:.218em;vertical-align:.014em;border-radius:50%;background:var(--red);color:transparent!important;overflow:hidden;text-indent:2em;margin-inline-start:.038em}
+.story-thread{position:absolute;inset:0 auto auto 0;width:100%;height:100%;pointer-events:none;z-index:1;visibility:hidden}
+.scroll-scenes .story-thread{visibility:visible}
+.story-thread path{fill:none;stroke:var(--red);stroke-width:var(--thread-diameter,0px);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.002}
+.story-thread .thread-shaft{stroke-dashoffset:var(--thread-offset,1.003)}
+.story-thread .thread-arrow{stroke-dashoffset:var(--arrow-offset,1.003);opacity:var(--arrow-a,0)}
+.scene-seam{position:absolute;inset:0 0 auto;height:clamp(60px,13vw,140px);background:linear-gradient(to bottom,var(--scene-prev) 0%,transparent 100%);pointer-events:none;z-index:-1}
+.studio-scroll .scene-seam,.play .scene-seam,.play-ambient{display:none}
+.work{--scene-prev:var(--surface-story)}
+.process{--scene-prev:var(--surface-work)}
+.contact{--scene-prev:var(--surface-process)}
+.scroll-cue{position:absolute;bottom:clamp(28px,5vh,55px);left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:8px;font-size:.875rem;white-space:nowrap;min-height:44px}
+.scroll-cue span{width:9px;height:20px;border:1px solid currentColor;border-radius:20px;position:relative}
+.scroll-cue span:after{content:'';position:absolute;top:3px;left:2px;width:3px;height:5px;border-radius:5px;background:currentColor;transition:transform .35s ease}
+.scroll-cue:hover span:after{transform:translateY(7px)}
+.studio-scroll{display:block;color:inherit}
+.studio-stage.frame{min-height:72svh;padding-block:clamp(90px,16vh,160px) 25px;display:grid;align-content:center}
+.studio-copy{width:min(100%,1080px);margin-inline:auto}
+.studio-scroll .studio-copy h2{margin:clamp(16px,3vw,34px) 0;font-size:clamp(3.3rem,9vw,9rem);line-height:1.13}
+.studio-scroll .studio-copy p:not(.label){max-width:39ch;margin:30px auto 0 0;line-height:1.65}
+.scroll-line{display:block;color:inherit!important;overflow:hidden;padding-block:.07em .12em;margin-block:-.07em -.12em}
+.scroll-line>span,.scroll-line>em{display:block;transform:translate3d(0,var(--line-y,0%),0)}
+.scroll-line{translate:var(--line-shift,0px) 0}
+.scroll-line:nth-child(2)>:is(span,em){transform:translate3d(0,var(--line-two-y,0%),0)}
+.scroll-line>span i{font-style:normal;color:var(--red)}
+.studio-copy h2 em{color:var(--red);font-style:normal;width:max-content;max-width:100%}
+.studio-copy h2 em::after{display:none}
+.scroll-scenes :is(.studio-copy>p,.work .label,.contact-scene-copy){opacity:var(--copy-a,1);transform:translate3d(0,var(--copy-y,0px),0)}
+#play.play{display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,75px);padding-block:clamp(60px,9vh,105px) clamp(85px,15vh,160px);background:transparent;overflow:visible}
+#play .play-copy{width:min(100%,1080px);max-width:none;justify-self:center;display:grid;align-items:center;grid-template-columns:1.1fr 1fr;gap:0 clamp(30px,8vw,130px)}
+#play .play-copy>.label{grid-column:1/-1}
+#play .play-copy>h2{grid-row:2;margin:.25em 0;line-height:1.02}
+
+#play .play-copy>p:not(.label){margin:0 0 12px}
+#play .game-rule{border-color:#812c2c50}
+.signal-stage{position:relative;perspective:1350px;min-width:0;width:min(100%,1200px);margin-inline:auto}
+#play .console{max-width:none;justify-self:auto;border-radius:var(--panel-radius,16px);box-shadow:0 24px 64px #38172143,0 1px 0 #febb9b}
+.scroll-scenes .signal-stage .console{transform-origin:50% 50%;transform:translate3d(0,var(--panel-dy,0px),0) rotateX(var(--panel-x,0deg)) rotateY(var(--panel-y,0deg)) rotateZ(var(--panel-z,0deg)) scale(var(--panel-sx,1),var(--panel-sy,1));opacity:var(--panel-a,1)}
+.scroll-scenes .signal-stage .console:has(button:focus-visible){transform:none;opacity:1;border-radius:16px}
+
+.scroll-scenes .work .visual{clip-path:inset(var(--art-inset,0%) 0 round 5px)}
+.scroll-scenes .work .orb,.scroll-scenes .work .tile{translate:0 var(--art-object,0px);scale:var(--art-scale,1)}
+.scroll-scenes .work .visual strong{transform:translate3d(0,var(--art-type,0px),0)}
+.scroll-scenes .work .lattice{translate:0 var(--art-lattice,0px)}
+.scroll-scenes .process-list{position:relative;margin-inline-start:5px;padding-inline-start:24px}
+.scroll-scenes .process-list::before,.scroll-scenes .process-list::after{content:'';position:absolute;inset-block:0;inset-inline-start:0;width:1px;background:#812c2c39;pointer-events:none}
+[data-theme=dark] .scroll-scenes .process-list::before{background:#ff94834d}
+.scroll-scenes .process-list::after{background:var(--red);transform:scaleY(var(--process-fill,0));transform-origin:top;z-index:1}
+.scroll-scenes .process-list li::after{content:'';position:absolute;inset-block-start:27px;inset-inline-start:-27px;width:7px;height:7px;border-radius:50%;background:var(--surface-process);border:1px solid #a93c43;z-index:2}
+.scroll-scenes .process-list li[data-active]::after{background:var(--red)}
+@media(max-width:900px){.scroll-cue{display:none}}
+@media(max-width:760px){.studio-stage.frame{min-height:60svh;padding-block:85px 60px}.studio-scroll .studio-copy h2{font-size:clamp(2.6rem,11vw,5rem)}.studio-scroll .studio-copy p:not(.label){margin:22px 0 0}#play .play-copy{grid-template-columns:1fr}#play .play-copy>h2{grid-row:auto}.scroll-scenes .process-list{padding-inline-start:18px}.scroll-scenes .process-list li::after{inset-inline-start:-21px}}
+@media(prefers-reduced-motion:reduce){.story-thread{display:none}.scroll-cue:hover span:after{transform:none}}
+
+.studio-copy h2 .scroll-line>span{color:inherit}

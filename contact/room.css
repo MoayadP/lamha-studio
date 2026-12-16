@@ -1,0 +1,213 @@
+@font-face {
+  font-family: 'Lamha Paper Ink';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/paper/aref-ruqaa-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Lamha Paper Ink';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/paper/caveat-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lamha Paper Ink';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/paper/caveat-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{font-family:Almarai;src:url('../fonts/almarai-regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Almarai;src:url('../fonts/almarai-bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Almarai;src:url('../fonts/almarai-extrabold.woff') format('woff');font-weight:800;font-display:swap}
+:root{color-scheme:dark;--coal:#181315;--red:#eb3e40;--white:#fff0e8;--muted:#cbb6af;--line:#4e393b;font-family:Almarai,Arial,sans-serif;background:var(--coal);color:var(--white)}
+*{box-sizing:border-box}body{margin:0;min-width:0}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #ff847b;outline-offset:4px}[hidden]{display:none!important}
+.room-header,.room-footer{max-width:1512px;margin:auto;padding:17px clamp(20px,4vw,70px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.room-header{min-height:77px}.room-header img{width:72px;height:auto;display:block}.room-header nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);font-size:.87rem}.room-header a:hover,.room-footer a:hover{color:#ff827a}.room-lang{background:transparent;color:inherit;border:1px solid var(--line);border-radius:999px;padding:.56em .93em}
+.room-main{display:grid;grid-template-columns:minmax(0,1.30fr) minmax(0,1fr);grid-template-areas:'art copy';gap:clamp(30px,5vw,84px);max-width:1512px;margin:auto;padding:0 clamp(20px,4vw,70px) 25px;align-items:stretch}
+.meeting-visual{grid-area:art;order:1;position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:620px;isolation:isolate;overflow:hidden;border:1px solid #563439;border-radius:22px;background:#1f1318}
+.meeting-art{position:absolute;inset:0;z-index:-1;overflow:hidden;--rx:0deg;--ry:0deg;--mx:0px;--my:0px;background:radial-gradient(ellipse at 52% 56%,#64252c 0,#371b22 52%,#1d1216 91%);touch-action:pan-y}
+.meeting-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#1d131700 65%,#1d1317b8),radial-gradient(ellipse at center,transparent 58%,#160c115c);z-index:2}
+.meeting-glow{position:absolute;inset:8% 0 15%;background:radial-gradient(ellipse at 50% 53%,#ff434f8a,transparent 61%);opacity:.3;transition:opacity 650ms;transform:translate(var(--mx),var(--my))}
+.meeting-table{position:absolute;inset:0;margin:auto;width:110%;height:auto;max-width:none;transform:translate(calc(-4.55% + var(--mx)),var(--my)) perspective(950px) rotateX(var(--rx)) rotateY(var(--ry));transform-origin:50% 58%;transition:transform 420ms cubic-bezier(.15,.55,.3,1),filter .65s;user-select:none;pointer-events:none;filter:saturate(.88) brightness(.89);direction:ltr}
+html[dir=rtl] .meeting-table{left:0;right:auto}
+.room-id{grid-row:1;margin:clamp(19px,3vw,34px);pointer-events:none}.room-id h2{color:#f7d8cb;font-size:clamp(1.2rem,2.1vw,1.95rem);line-height:1.55;margin:.13em 0 0;font-weight:800}
+.room-controls{grid-row:3;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:clamp(14px,2.3vw,25px)}
+.room-controls button{display:inline-flex;align-items:center;gap:8px;color:var(--white);background:#24161bc9;border:1px solid #d88a7f62;border-radius:999px;padding:.65rem .84rem;font-size:.81rem}
+.room-controls button:hover,.room-controls button[aria-pressed=true]{border-color:#ff8f85;background:#63242a}.room-controls svg{width:17px;height:17px}.room-index{font:600 .65rem/1.3 system-ui,sans-serif;letter-spacing:.21em;color:#e5a89e}
+.meeting-placard{position:absolute;z-index:3;left:50%;top:69%;display:grid;gap:4px;text-align:center;max-width:77%;transform:translateX(-50%) translate(var(--mx),var(--my));border:1px solid #ffac9e6e;border-radius:8px;padding:.43rem .95rem;background:#270e16ed;box-shadow:0 8px 26px #0e050ab0;pointer-events:none;transition:transform 420ms;color:#ffe7d9}
+.meeting-placard span{color:#e9a69d;font-size:.61rem;line-height:1.5}.meeting-placard strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.room-copy{grid-area:copy;min-width:0;align-self:center;padding:clamp(9px,2.5vw,32px) 0}
+.room-copy h1{font-size:clamp(2.5rem,5vw,5.25rem);font-weight:800;line-height:1.35;margin:.08em 0 .11em;letter-spacing:normal}
+.room-copy h1 em{font-style:normal;color:#ff6b64}.room-intro{max-width:36ch;line-height:1.85;color:var(--muted);margin:0 0 1.08rem;font-size:clamp(.93rem,1.1vw,1.05rem)}
+#room-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.83rem .75rem;align-items:start}
+#room-form label{display:grid;gap:.32rem;color:#edd9d1;min-width:0;font-size:.86rem;line-height:1.55}#room-form label:nth-of-type(3),#room-form label:nth-of-type(4){grid-column:1/-1}
+#room-form small{color:var(--muted);font-size:.71rem;margin-inline-start:.35em}
+#room-form input,#room-form select,#room-form textarea{width:100%;min-width:0;margin:0;background:#24191d;color:var(--white);border:1px solid #574145;border-radius:8px;padding:.64rem .7rem;min-height:43px;line-height:1.36}#room-form textarea{resize:vertical;min-height:65px}
+.room-submit{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:.8em;border:none;border-radius:999px;background:#ffded0;color:#3a131c;padding:.76rem 1.07rem;font-weight:800;font-size:.86rem;line-height:1.6}.room-submit:hover{background:#ffb8a8}.room-submit svg{width:17px;height:17px}
+.room-help,.room-status{grid-column:1/-1;color:var(--muted);line-height:1.55;font-size:.74rem;margin:0}.room-status{color:#ffaba2}.room-status:empty{display:none}
+.room-footer{border-top:1px solid #38292c;color:var(--muted);font-size:.82rem}
+@media(min-width:1051px){html[dir=ltr] .room-main{grid-template-columns:minmax(0,1.30fr) minmax(0,1fr)}}
+@media(max-width:1050px){.meeting-visual{min-height:560px}}
+@media(max-width:800px){.room-main{grid-template-columns:minmax(0,1fr);grid-template-areas:'art' 'copy';gap:24px}.meeting-visual{min-height:0;aspect-ratio:1.23}.room-copy{padding:0 0 9px}.room-copy h1{font-size:clamp(2.45rem,9vw,4rem)}.room-intro{max-width:48ch}.room-header{min-height:67px}}
+@media(max-width:380px){.room-header nav{gap:9px;font-size:.75rem}.room-header img{width:59px}#room-form{grid-template-columns:minmax(0,1fr)}.room-index{display:none}}
+@media(prefers-reduced-motion:reduce){.meeting-table,.meeting-glow,.meeting-placard{transition:none}}
+
+/* WebGL room replaces the illustration only after a successful first render. */
+.meeting-room-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;visibility:hidden;touch-action:pan-y}
+.meeting-art.has-3d{cursor:grab}
+.meeting-art.has-3d.is-dragging{cursor:grabbing}
+.meeting-art.has-3d .meeting-room-canvas{visibility:visible}
+.meeting-art.has-3d .meeting-table,.meeting-art.has-3d .meeting-placard{visibility:hidden}
+.meeting-art.has-3d::after{background:linear-gradient(180deg,transparent 83%,#1d13173b)}
+.meeting-art.has-3d .meeting-glow{transform:none}
+.room-drag-hint{display:none;color:#edbcb0;font-size:.73rem;line-height:1.55}
+.meeting-visual:has(.has-3d) .room-drag-hint{display:block}
+.meeting-visual:has(.has-3d) .room-index{display:none}
+
+/* The room is the page. Copy is overlaid, and the brief is opt-in. */
+.immersive-contact{--page-gutter:clamp(20px,4vw,70px);position:relative;min-height:100svh;isolation:isolate}
+.immersive-contact .room-header{position:absolute;z-index:5;inset:0 var(--page-gutter) auto;max-width:none;padding-inline:0;margin:0}
+.immersive-contact .room-main{display:block;width:100%;max-width:none;margin:0;padding:0;min-height:100svh}
+.immersive-contact .meeting-visual{display:block;min-height:max(560px,100svh);aspect-ratio:auto;border:none;border-radius:0;background:#1f1318}
+.immersive-contact .meeting-art{background:radial-gradient(ellipse at 63% 55%,#5a282f 0,#311b21 48%,#1b1418 83%);touch-action:none}
+.immersive-contact .meeting-art .meeting-room-canvas{touch-action:none}
+.immersive-contact .meeting-art::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#1610148c 0,transparent 23%,transparent 77%,#171116a1)}
+.immersive-contact .meeting-table{width:min(82%,1050px);max-height:92%;object-fit:contain;inset:0;margin:auto;transform:translate(var(--mx),var(--my)) perspective(950px) rotateX(var(--rx)) rotateY(var(--ry))}
+html[dir=rtl] .immersive-contact .meeting-table{left:0;right:0}
+.immersive-contact .room-id{position:absolute;z-index:4;inset-block-start:clamp(83px,10.3vh,123px);inset-inline-start:var(--page-gutter);margin:0;pointer-events:none}
+.immersive-contact .room-id h1{font-size:clamp(2.4rem,5.25vw,6.45rem);margin:.14em 0 .11em;letter-spacing:normal;line-height:1.33;font-weight:800;text-shadow:0 6px 25px #170e15d9}
+.scene-brief-button{pointer-events:auto;color:#30151d;background:#ffded0;border:1px solid transparent;display:inline-flex;align-items:center;gap:.72rem;border-radius:999px;padding:.66rem .98rem;font-size:.86rem;font-weight:800;line-height:1.65}
+.scene-brief-button:hover{background:#ffb8a8}.scene-brief-button svg{width:18px;height:18px}html[dir=rtl] .scene-brief-button svg{transform:rotate(180deg)}
+.immersive-contact .room-controls{position:absolute;z-index:4;inset:auto var(--page-gutter) 66px;margin:0;pointer-events:none}
+.immersive-contact .room-controls button{pointer-events:auto;background:#27171ecc}
+.immersive-contact .room-drag-hint{text-shadow:0 2px 6px #160c13}
+.immersive-contact .room-footer{position:absolute;z-index:4;inset:auto var(--page-gutter) 0;max-width:none;padding-inline:0;min-height:49px;border-color:#e6c6bd29}
+@media(max-width:720px){
+ .immersive-contact .meeting-visual{min-height:max(600px,100svh)}
+ .immersive-contact .room-id{inset-block-start:83px}
+ .immersive-contact .room-id h1{font-size:clamp(2.1rem,9vw,4rem)}
+ .immersive-contact .meeting-table{width:100%;transform:translate(var(--mx),calc(var(--my) + 32px)) perspective(950px) rotateX(var(--rx)) rotateY(var(--ry))}
+ .immersive-contact .room-controls{bottom:59px}
+}
+
+/* Warm architectural lighting; red stays in brand accents and furniture. */
+.immersive-contact .meeting-art{background:radial-gradient(ellipse at 58% 47%,#615953 0,#403934 51%,#231e1f 100%)}
+.immersive-contact .meeting-glow{background:radial-gradient(ellipse at 54% 54%,#ffe4be4d,transparent 65%)}
+/* Feathered corner shading leaves the table and daylight in the clear center. */
+.immersive-contact .meeting-art::before{
+  background:radial-gradient(ellipse at 50% 49%,transparent 48%,#17121718 69%,#17121780 100%),
+    linear-gradient(180deg,#20191d3d,transparent 23%,transparent 78%,#20191d48);
+}
+.immersive-contact .meeting-art::after{
+  --heading-shade-x:90%;
+  background:radial-gradient(ellipse min(62vw,760px) clamp(170px,32vh,320px) at var(--heading-shade-x) clamp(110px,17vh,164px),
+    #171117a6 0%,#18121767 43%,#1b141b24 71%,transparent 100%);
+  transition:opacity .22s ease-out;
+}
+html[dir=ltr] .immersive-contact .meeting-art::after{--heading-shade-x:10%}
+.immersive-contact .meeting-visual:is(.is-screen-zoomed,.is-paper-zoomed) .meeting-art::after{opacity:0}
+@media(max-width:720px){
+  .immersive-contact .meeting-art::after{background:radial-gradient(ellipse 96vw 205px at var(--heading-shade-x) 130px,#171117a6,#18121766 46%,transparent 100%)}
+}
+@media(prefers-reduced-motion:reduce){.immersive-contact .meeting-art::after{transition:none}}
+.immersive-contact .room-id h1{color:#fff4e9;text-shadow:0 6px 26px #1a1517ed}
+
+/* Anchor the control below the bezel. The projected face still acts as a hit target. */
+.screen-hotspot{position:absolute;z-index:3;inset:auto auto 72px 50%;transform:translateX(-50%);border:1px solid #e3978370;border-radius:999px;background:#23181e;color:#ffe7dd;display:grid;place-items:center;padding:8px 12px;min-height:44px;touch-action:manipulation;cursor:pointer}
+.screen-hotspot-hint{line-height:1.55;font-size:.81rem;white-space:nowrap;pointer-events:none}
+.meeting-visual:has(.has-3d) .screen-hotspot{inset:var(--screen-button-y) auto auto var(--screen-button-x);background:transparent;border:0;padding:0 6px}
+.meeting-visual:has(.has-3d) .screen-hotspot-hint{background:#21191feb;border:1px solid #e3978380;border-radius:999px;padding:.18rem .54rem;font-size:.73rem;line-height:1.55;transition:background .2s,border-color .2s}
+.meeting-visual:has(.has-3d) .screen-hotspot::before{content:"";position:absolute;left:calc(50% + var(--screen-x) - var(--screen-button-x));top:calc(var(--screen-y) - var(--screen-button-y));width:var(--screen-w);height:var(--screen-h);clip-path:var(--screen-shape);transition:background .2s}
+.meeting-visual:has(.has-3d) .screen-hotspot:is(:hover,:focus-visible) .screen-hotspot-hint{background:#43282e;border-color:#ffc5ac}
+.meeting-visual:has(.has-3d) .screen-hotspot:is(:hover,:focus-visible)::before{background:#fbb6a814}
+.meeting-visual .screen-hotspot:focus-visible{outline:2px solid #ffd1be;outline-offset:3px}
+.meeting-visual.is-screen-zoomed .screen-hotspot,.meeting-visual.is-screen-zoomed .room-id,.meeting-visual.is-screen-zoomed .room-controls{visibility:hidden}
+.screen-details{position:absolute;z-index:6;left:var(--screen-x, 50%);top:var(--screen-y, 50%);width:var(--screen-w, min(91%, 760px));height:var(--screen-h, 300px);transform:translate(-50%,-50%);container-type:inline-size;color:#ffe8dc;background:radial-gradient(ellipse at 50% 30%,#272c35,#15141c 81%);border:1px solid #91525c;box-shadow:0 7px 30px #120f1366}
+.meeting-visual:has(.has-3d) .screen-details{
+  transform:none;background:transparent;border:0;box-shadow:none;pointer-events:none;forced-color-adjust:none;
+}
+.meeting-visual:has(.has-3d) .screen-details-inner,.meeting-visual:has(.has-3d) .screen-links{position:absolute;inset:0;display:block;padding:0}
+.meeting-visual:has(.has-3d) .screen-details :is(.screen-contact-heading,.screen-label,.screen-phone-example){
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.meeting-visual:has(.has-3d) .screen-details .screen-row{
+  position:absolute;display:block;left:var(--display-row-x);top:var(--display-row-y);width:var(--display-row-w);height:var(--display-row-h);
+  padding:0;background:transparent;
+}
+.meeting-visual:has(.has-3d) .screen-details .screen-row a{
+  display:block;width:100%;height:100%;pointer-events:auto;font-size:0;color:transparent;overflow:hidden;
+}
+.meeting-visual:has(.has-3d) .screen-details .screen-row a:hover{background:#ffdfd114}
+.meeting-visual:has(.has-3d) .screen-details .screen-row a:focus-visible{outline:2px solid #ff948c;outline-offset:-2px}
+.meeting-visual:has(.has-3d) .screen-details .screen-return{pointer-events:auto}
+.screen-details-inner{height:100%;display:grid;grid-template-rows:minmax(0,.63fr) minmax(0,1fr);padding:3% 12% 5%;gap:3%;align-items:center}
+.screen-contact-heading{display:grid;place-items:center;gap:clamp(3px,1.3cqw,10px);min-height:0}
+.screen-contact-heading img{display:block;width:26%;min-width:60px;max-width:175px;height:auto}
+.screen-contact-title{margin:0;text-align:center;color:#ffeee2;font-size:clamp(.77rem,2.65cqw,1.43rem);line-height:1.45;font-weight:700;letter-spacing:normal}
+.screen-links{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));height:100%;gap:4%}
+.screen-row{background:#fff3e60a;display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:0 5%;font-size:clamp(.75rem,3.2cqw,1.35rem);line-height:1.5;font-weight:700}
+.screen-label{color:#e6b1a7;white-space:nowrap}.screen-value{white-space:nowrap}.screen-row a{display:flex;align-items:center;gap:.22em;min-height:100%;color:#fff0e7}.screen-row a:hover{text-decoration:underline;color:#ffc2ac}.screen-phone-example{color:#e5cdc3;font-weight:700}
+.screen-return{position:absolute;inset-inline-end:0;bottom:calc(100% + 13px);padding:.45rem .8rem;border:1px solid #a47774;background:#24191e;color:#ffe8dc;border-radius:999px;display:inline-flex;align-items:center;gap:.55rem;font-size:.81rem;line-height:1.4}.screen-return span:first-child{font-size:1.1rem;line-height:1}
+/* If the 3D context is lost, the contact controls remain usable. */
+.meeting-visual:not(:has(.has-3d)) .screen-details{left:50%;top:50%;width:min(91%,760px);height:300px}
+
+
+.room-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.walk-hint{font-size:.77rem;line-height:1.55;border-radius:10px;padding:.44rem .65rem;background:#23191dbd;color:#fff4ea;text-shadow:0 1px 5px #1a1117}
+.meeting-visual.is-walking .room-drag-hint{display:none}
+.meeting-visual .screen-hotspot.is-offscreen{visibility:hidden}
+.walk-pad{display:none;position:absolute;z-index:5;bottom:120px;inset-inline-end:var(--page-gutter);direction:ltr;gap:4px;grid-template-columns:repeat(3,44px)}
+.walk-pad button{height:44px;background:#1f171ee7;border:1px solid #e397838c;border-radius:9px;color:#fff0e8;font-size:1.1rem;touch-action:none;user-select:none}
+.walk-pad button:first-child{grid-column:2}.walk-pad button:nth-child(2){grid-column:1}
+.walk-pad button:active{background:#71363d}
+.meeting-visual.is-screen-zoomed .walk-pad{visibility:hidden}
+@media(pointer:coarse){.walk-pad:not([hidden]){display:grid}.meeting-visual.is-walking .walk-hint{display:none}}
+@media(max-width:570px){.room-controls{align-items:flex-start;flex-direction:column-reverse;gap:6px}.walk-pad{bottom:111px}}
+
+
+.walk-reticle{display:none;pointer-events:none;position:absolute;z-index:5;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);border:1px solid #fff3e8;border-radius:50%;box-shadow:0 0 0 1px #20191c}
+.meeting-visual.is-pointer-locked:not(.is-screen-zoomed) .walk-reticle{display:block}
+
+/* The on-table hit area follows the geometry; the full-size sheet is a real form. */
+.paper-hotspot{position:absolute;z-index:3;inset:var(--paper-y) auto auto var(--paper-x);width:var(--paper-w);height:var(--paper-h);display:grid;place-items:center;padding:0;border:0;background:#fff2dc1a;color:#fff4e8;touch-action:manipulation}
+.paper-hotspot span{pointer-events:none;background:#371b22ed;border:1px solid #fff4e881;border-radius:999px;padding:.25rem .55rem;white-space:nowrap;font-size:.73rem;line-height:1.55}
+.paper-hotspot:hover,.paper-hotspot:focus-visible{background:#ffbcb367}
+.paper-hotspot.is-offscreen,.meeting-visual.is-paper-zoomed .paper-hotspot,.meeting-visual.is-paper-zoomed .screen-hotspot,.meeting-visual.is-screen-zoomed .paper-hotspot{visibility:hidden}
+.meeting-visual.is-walking .screen-hotspot{display:none!important}
+.meeting-visual.is-pointer-locked .paper-hotspot{inset:calc(50% + 15px) auto auto 50%;width:max-content;height:auto;transform:translateX(-50%);clip-path:none!important;pointer-events:none;background:none;z-index:6}
+.meeting-visual.is-paper-zoomed :is(.walk-reticle,.room-id,.room-controls,.walk-pad){visibility:hidden}
+/* 440 × 592 ink coordinates match drawPaper() in the 3D scene. */
+.immersive-contact .paper-editor{
+ position:absolute;z-index:7;inset:0 auto auto 0;width:440px;height:592px;max-width:none;transform-origin:0 0;
+ background:#fff4df;color:#49242c;color-scheme:light;margin:0;padding:0;pointer-events:auto;
+}
+.meeting-visual:has(.has-3d) .paper-editor{transform:var(--paper-transform)}
+.meeting-visual:not(:has(.has-3d)) .paper-editor{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(440px,96vw)}
+.paper-editor::before{content:'';position:absolute;inset:17px;border:1px solid #c9716b;pointer-events:none}
+.paper-masthead{position:absolute;inset:41px 48px auto;display:flex;align-items:center;justify-content:space-between;color:#873d46;font-weight:800;font-size:15px;line-height:38px}
+.paper-masthead img{width:91px;height:auto;display:block}
+.paper-editor h2{position:absolute;inset:96px 48px auto;margin:0;color:#5e2934;font-size:23px;font-weight:800;line-height:40px}
+.paper-editor h2:focus{outline:none}
+.paper-editor .room-close{position:absolute;inset:16px auto auto 21px;z-index:1;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:4px;background:transparent;color:#793c45}
+html[dir=ltr] .paper-editor .room-close{left:auto;right:21px}
+.paper-editor .room-close:hover{background:#e8c1ad77}.room-close svg{width:18px;height:18px}
+.paper-editor #room-form{position:absolute;inset:151px 48px 30px;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,58px) 91px 39px 24px 20px;align-items:start;gap:0}
+.paper-editor #room-form label{grid-column:1;display:grid;gap:0;color:#71505a;font-size:14px;line-height:22px;font-weight:700}
+.paper-editor #room-form :is(input,textarea,select){
+ width:100%;height:28px;min-height:0;background:transparent;color:#34334c;border:0;border-bottom:1px solid #bb9d94;
+ border-radius:0;padding:0;font:400 16.5px/26px "Lamha Paper Ink",Almarai,Arial,sans-serif;caret-color:#a13542;
+}
+.paper-editor #room-form :is(input,textarea,select):focus{outline:0;border-bottom:2px solid #a13542;background:#edcbc135}
+.paper-editor #room-form textarea{height:60px;resize:none;line-height:29px;background:repeating-linear-gradient(transparent 0 28px,#bb9d94 28px 29px);border:0}
+.paper-editor #room-form textarea:focus{border:0;box-shadow:inset 0 -2px #a13542}
+.paper-editor .paper-buttons{display:flex;align-items:start;grid-column:1}
+.paper-editor #room-form .room-submit{padding:3px 12px;border:1px solid #b4656b;border-radius:4px;background:transparent;color:#79343f;font-size:15px;line-height:26px}
+.paper-editor #room-form .room-submit:hover{background:#f3d9ca}
+.paper-editor #room-form .room-help,.paper-editor #room-form .room-status{color:#785058;font-size:13px;line-height:20px;margin:0}
+@media(max-height:630px){.meeting-visual:not(:has(.has-3d)) .paper-editor{transform:translate(-50%,-50%) scale(.87)}}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-room-loading>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#181315"><meta name="description" content="احكِ لنا عن مشروعك في غرفة اجتماعات لمحة.">
+<title>تواصل مع لمحة | غرفة الاجتماعات</title>
+<link rel="icon" href="../icon.svg"><link rel="preload" href="../fonts/almarai-regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+  html[data-room-loading]{background:#181315;overflow:hidden}
+  html[data-room-loading] body{background:#181315}
+  html[data-room-loading] body > :is(header,main,footer){visibility:hidden}
+  #room-loader{display:none}
+  html[data-room-loading] #room-loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#181315;direction:ltr}
+  html[data-room-loading][data-room-passage] #room-loader::before{content:"";position:absolute;inset:0;pointer-events:none;background:#181315 url("../contact/media/meeting-room-still.webp?v=dense-mesh") center/cover no-repeat}
+  html[data-room-passage] #room-loader .room-load-track{position:absolute;bottom:clamp(20px,5vh,48px)}
+  #room-loader .room-load-track{width:min(54vw,264px);height:4px;overflow:hidden;border-radius:20px;background:#503239}
+  #room-loader .room-load-track::before{content:'';display:block;width:40%;height:100%;border-radius:inherit;background:#eb3e40;animation:room-loading-sweep 1.05s ease-in-out infinite alternate}
+  @keyframes room-loading-sweep{from{transform:translateX(-20%)}to{transform:translateX(171%)}}
+  @media(prefers-reduced-motion:reduce){#room-loader .room-load-track::before{animation:none;margin:auto}}
+</style>
+<noscript><style>html[data-room-loading]{overflow:auto}html[data-room-loading] #room-loader{display:none}html[data-room-loading] body > :is(header,main,footer){visibility:visible}</style></noscript>
+<script>
+  (() => {
+    try{
+      const time=Number(sessionStorage.getItem('lamha-room-passage'));
+      sessionStorage.removeItem('lamha-room-passage');
+      if(time>0&&Date.now()-time<12000&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.setAttribute('data-room-passage','');
+    }catch{}
+    const reveal=()=>requestAnimationFrame(()=>{
+      document.documentElement.removeAttribute('data-room-loading');
+      document.documentElement.removeAttribute('data-room-passage');
+    });
+    // Keep the room in layout, but covered until its first frame and controls are ready.
+    window.addEventListener('lamha-room-first-frame',()=>{
+      if(document.readyState==='complete')reveal();
+      else document.addEventListener('DOMContentLoaded',reveal,{once:true});
+    },{once:true});
+    // A module or renderer error leaves the existing illustrated fallback available.
+    window.addEventListener('load',reveal,{once:true});
+  })();
+</script>
+<script defer src="../i18n.js?v=oval-chairs"></script>
+<link rel="stylesheet" href="../contact/room.css?v=compact-screen-control">
+<link rel="stylesheet" href="../contact/room-palette.css?v=1">
+<script defer src="../contact/room.js?v=plan-brief"></script>
+<script type="module" src="../contact/room-3d.js?v=dense-mesh"></script>
+<link rel="stylesheet" href="../button-motion.css?v=1"><script defer src="../button-motion.js?v=1"></script></head>
+<body class="immersive-contact">
+<div id="room-loader" role="progressbar" aria-label="جارٍ تحميل غرفة الاجتماعات"><span class="room-load-track" aria-hidden="true"></span></div>
+<header class="room-header">
+  <a href="../" data-locale-link aria-label="الصفحة الرئيسية"><img src="../logo.svg" alt="لمحة" width="72" height="32"></a>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="../plans/" data-locale-link>الخطط</a>
+    <a class="room-back" href="../" data-locale-link>الصفحة الرئيسية</a>
+    <button class="room-lang" type="button" data-locale-switch hidden>English</button>
+  </nav>
+</header>
+<main class="room-main">
+  <section class="meeting-visual" aria-labelledby="scene-title">
+    <div class="meeting-art" id="meeting-art" aria-hidden="true">
+      <div class="meeting-glow"></div>
+      <img class="meeting-table" src="../contact/table.svg?v=dense-mesh" alt="" width="880" height="710" fetchpriority="low" draggable="false">
+      <div class="meeting-placard" hidden><span>المنتج أو العلامة التجارية</span><strong dir="auto"></strong></div>
+    </div>
+    <div class="room-id">
+      <h1 id="scene-title">تواصل معنا</h1>
+      <button class="scene-brief-button" type="button" aria-expanded="false" aria-controls="meeting-brief"><span>احكِ لنا عن مشروعك</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <button id="paper-open" class="paper-hotspot is-offscreen" type="button" aria-controls="meeting-brief" aria-expanded="false" aria-label="افتح ورقة المشروع" hidden><span>ورقة المشروع</span></button>
+    <button class="screen-hotspot" id="screen-open" type="button" aria-controls="screen-contact" aria-expanded="false" aria-label="قرّب على شاشة التواصل">
+      <span class="screen-hotspot-hint">قرّب على الشاشة</span>
+    </button>
+    <section id="screen-contact" class="screen-details" aria-label="وسائل التواصل" hidden>
+      <button class="screen-return" type="button"><span aria-hidden="true">×</span><span class="screen-return-label">الرجوع للغرفة</span></button>
+      <div class="screen-details-inner">
+        <div class="screen-contact-heading"><img src="../logo.svg" alt="" width="160" height="64"><h2 class="screen-contact-title">وسائل التواصل</h2></div>
+        <div class="screen-links">
+          <div class="screen-row"><span class="screen-label">إنستغرام</span><a class="screen-value" href="https://www.instagram.com/lamha_ads/" target="_blank" rel="noopener noreferrer" dir="ltr">@lamha_ads ↗</a></div>
+          <div class="screen-row"><span class="screen-label">الموقع</span><a class="screen-value" href="https://www.google.com/maps/search/?api=1&amp;query=Damascus%2C%20Syria" target="_blank" rel="noopener noreferrer"><span class="screen-location">دمشق، سوريا</span> <bdi>↗</bdi></a></div>
+          <div class="screen-row"><span class="screen-label">الموبايل (تجريبي)</span><bdi class="screen-value screen-phone-example" dir="ltr">+963 900 000 000</bdi></div>
+        </div>
+      </div>
+    </section>
+    <span class="walk-reticle" aria-hidden="true"></span>
+    <div class="room-controls">
+      <div class="room-actions">
+      <button id="room-walk" type="button" aria-pressed="false" aria-describedby="walk-hint" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m6 11 4-2 2-1 3 4 3 1M9 21l3-6 2 2 1 4m-3-13-1 6-4 3"/></svg><span>تجوّل بالغرفة</span>
+      </button>
+      <button id="room-capture" type="button" hidden>التقاط الماوس</button>
+      </div>
+      <span id="walk-hint" class="walk-hint" hidden>الأسهم أو WASD للمشي · اسحب لتلتفت</span>
+      <span class="room-index" aria-hidden="true" dir="ltr">LAMHA / 01</span>
+      <span class="room-drag-hint">اسحب لتدوّر الغرفة</span>
+    </div>
+    <div class="walk-pad" aria-label="أزرار المشي" hidden>
+      <button type="button" data-move="ArrowUp" aria-label="امشِ للأمام">↑</button>
+      <button type="button" data-move="ArrowLeft" aria-label="امشِ لليسار">←</button>
+      <button type="button" data-move="ArrowDown" aria-label="امشِ للخلف">↓</button>
+      <button type="button" data-move="ArrowRight" aria-label="امشِ لليمين">→</button>
+    </div>
+  <section id="meeting-brief" class="room-copy paper-editor" aria-labelledby="contact-heading" hidden>
+    <button class="room-close" type="button" aria-label="الرجوع للغرفة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="paper-masthead"><img src="../logo.svg" alt="" width="78" height="32"><span data-i18n-managed id="paper-kicker">ورقة المشروع</span></div>
+    <h2 id="contact-heading" tabindex="-1" data-i18n-managed>خبرنا عن مشروعك</h2>
+    <form id="room-form">
+      <label><span data-i18n-managed data-paper-label="name">اسمك</span><input name="name" autocomplete="name" maxlength="120" dir="auto"></label>
+      <label><span data-i18n-managed data-paper-label="project">المنتج أو العلامة التجارية</span><input name="project" autocomplete="organization" required maxlength="160" dir="auto"></label>
+      <label><span data-i18n-managed data-paper-label="format">أين ستُعرض التجربة؟</span><select name="format">
+        <option value="undecided">لم تُحدَّد بعد</option>
+        <option value="mobile">ضمن حملة على الهواتف</option>
+        <option value="event">في فعالية أو متجر</option>
+        <option value="game">لعبة مستقلّة للعلامة التجارية</option>
+      </select></label>
+      <label><span data-i18n-managed data-paper-label="email">البريد الإلكتروني</span><input name="email" type="email" autocomplete="email" maxlength="254" dir="ltr"></label>
+      <label class="paper-wide"><span data-i18n-managed data-paper-label="goal">شو فكرة الإعلان وشو الهدف منه؟</span><textarea name="goal" rows="3" required maxlength="2000" dir="auto"></textarea></label>
+      <div class="paper-buttons">
+        <button class="room-submit" type="submit" data-i18n-managed>إرسال الطلب</button>
+      </div>
+      <p class="room-help" id="paper-delivery-note" data-i18n-managed>نسخة تجريبية. ما رح تنرسل أي بيانات.</p>
+      <p class="room-status" role="status" data-i18n-managed></p>
+    </form>
+  </section>
+  </section>
+
+</main>
+<footer class="room-footer">
+  <span>استوديو لمحة</span>
+  <a href="https://www.instagram.com/lamha_ads/" target="_blank" rel="noopener noreferrer" dir="ltr">Instagram ↗</a>
+</footer>
+</body></html>

@@ -20,6 +20,16 @@ const LamhaRoom = (() => {
   return [(x1-x0+g*x1)/w,(y1-y0+g*y1)/w,0,g/w,(x3-x0+j*x3)/h,(y3-y0+j*y3)/h,0,j/h,0,0,1,0,x0,y0,0,1];
  }
  function setup() {
+  const footer=document.querySelector('.room-footer');
+  const reserveFooter=()=>{
+   if(footer)document.body.style.setProperty('--room-footer-height',Math.ceil(footer.getBoundingClientRect().height)+'px');
+  };
+  if(footer){
+   reserveFooter();
+   if('ResizeObserver' in window)new ResizeObserver(reserveFooter).observe(footer);
+   else window.addEventListener('resize',reserveFooter,{passive:true});
+  }
+
   const form=document.querySelector('#room-form'), art=document.querySelector('#meeting-art'), visual=document.querySelector('.meeting-visual');
   const placard=document.querySelector('.meeting-placard');
   const project=form.elements.project, status=form.querySelector('.room-status');

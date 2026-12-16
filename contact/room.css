@@ -84,7 +84,7 @@ html[dir=rtl] .immersive-contact .meeting-table{left:0;right:0}
 .immersive-contact .room-id h1{font-size:clamp(2.4rem,5.25vw,6.45rem);margin:.14em 0 .11em;letter-spacing:normal;line-height:1.33;font-weight:800;text-shadow:0 6px 25px #170e15d9}
 .scene-brief-button{pointer-events:auto;color:#30151d;background:#ffded0;border:1px solid transparent;display:inline-flex;align-items:center;gap:.72rem;border-radius:999px;padding:.66rem .98rem;font-size:.86rem;font-weight:800;line-height:1.65}
 .scene-brief-button:hover{background:#ffb8a8}.scene-brief-button svg{width:18px;height:18px}html[dir=rtl] .scene-brief-button svg{transform:rotate(180deg)}
-.immersive-contact .room-controls{position:absolute;z-index:4;inset:auto var(--page-gutter) 66px;margin:0;pointer-events:none}
+.immersive-contact .room-controls{position:absolute;z-index:4;inset:auto var(--page-gutter) calc(var(--room-footer-height, 79px) + 18px);margin:0;pointer-events:none}
 .immersive-contact .room-controls button{pointer-events:auto;background:#27171ecc}
 .immersive-contact .room-drag-hint{text-shadow:0 2px 6px #160c13}
 .immersive-contact .room-footer{position:absolute;z-index:4;inset:auto var(--page-gutter) 0;max-width:none;padding-inline:0;min-height:49px;border-color:#e6c6bd29}
@@ -93,7 +93,7 @@ html[dir=rtl] .immersive-contact .meeting-table{left:0;right:0}
  .immersive-contact .room-id{inset-block-start:83px}
  .immersive-contact .room-id h1{font-size:clamp(2.1rem,9vw,4rem)}
  .immersive-contact .meeting-table{width:100%;transform:translate(var(--mx),calc(var(--my) + 32px)) perspective(950px) rotateX(var(--rx)) rotateY(var(--ry))}
- .immersive-contact .room-controls{bottom:59px}
+ .immersive-contact .room-controls{bottom:calc(var(--room-footer-height, 99px) + 18px)}
 }
 
 /* Warm architectural lighting; red stays in brand accents and furniture. */

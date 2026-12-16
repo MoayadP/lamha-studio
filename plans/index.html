@@ -3,18 +3,20 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#161413"><meta name="description" content="تعرّف على خطط لمحة للإعلانات القابلة للعب وتجارب الفعاليات والألعاب المخصّصة.">
 <title>خطط لمحة</title><link rel="icon" href="../icon.svg" type="image/svg+xml">
-<script src="../i18n.js?v=site-footer"></script><script src="../theme.js?v=bilingual"></script>
-<link rel="stylesheet" href="../plans/plans.css?v=phone-and-game"><script defer src="../plans/plans.js?v=meeting-room"></script>
-<link rel="stylesheet" href="../site-footer.css?v=compact-footer"><link rel="stylesheet" href="../button-motion.css?v=1"><script defer src="../button-motion.js?v=1"></script><link rel="stylesheet" href="../page-flow.css?v=1"><script src="../page-flow.js?v=1"></script></head><body class="plans-page">
+<script src="../i18n.js?v=plans-gallery"></script><script src="../theme.js?v=bilingual"></script>
+<link rel="stylesheet" href="../plans/plans.css?v=horizontal-gallery"><script defer src="../plans/plans.js?v=horizontal-gallery"></script>
+<link rel="stylesheet" href="../site-footer.css?v=compact-footer"><link rel="stylesheet" href="../button-motion.css?v=1"><script defer src="../button-motion.js?v=1"></script><link rel="stylesheet" href="../page-flow.css?v=1"><script src="../page-flow.js?v=1"></script><link rel="stylesheet" href="../lamha-cursor.css?v=1"></head><body class="plans-page">
 <header class="plans-top wrap">
  <a href="../" data-locale-link class="wordmark" aria-label="العودة إلى موقع لمحة"><img src="../logo.svg" alt="" width="58" height="38"><span>استوديو لمحة</span></a>
  <nav aria-label="خيارات صفحة الخطط"><a href="../#contact" data-locale-link>العودة للموقع</a><button type="button" class="lang" data-locale-switch hidden>English</button></nav>
 </header>
-<main id="plans" class="wrap">
+<main id="plans">
+ <div class="plans-rail" id="plans-rail" role="region" aria-label="معرض الخطط" tabindex="0">
  <section class="plans-intro" aria-labelledby="plans-title">
   <p class="eyebrow">خطط لمحة</p>
   <h1 id="plans-title">إعلان يُلعب.<br><em>تجربة تُتذكّر.</em></h1>
   <p class="lede">اختر أين تريد أن يشارك جمهورك. لكل قناة خطة بداية، ونحدّد التفاصيل حسب مشروعك.</p>
+  <p class="plans-hint">مرّر أفقياً لاستكشاف الخطط</p>
  </section>
  <div class="plan-grid"><article class="plan-card" data-plan-card="campaign" data-active>
  <div class="card-top"><span class="plan-num">01</span><span>للحملات الرقمية</span></div>
@@ -35,7 +37,15 @@
  <ul><li>فكرة لعب وشخصيات تناسب علامتك</li><li>تحدّيات وتقدّم حسب نطاق المشروع</li><li>نسخة مُختبرة لقناة العرض المختارة</li></ul>
  <button type="button" class="plan-pick" data-plan="game" aria-pressed="false" aria-controls="plan-example" aria-label="استكشف خطة لعبة مخصّصة">استكشف الخطة</button>
  </article></div>
- <section class="example" id="plan-example" aria-labelledby="example-label">
+ </div>
+ <div class="plans-controls wrap" hidden>
+  <div class="plans-meter" aria-hidden="true"><span></span></div>
+  <div class="plans-controls-buttons">
+   <button type="button" class="plans-step" data-plans-step="-1" aria-controls="plans-rail" aria-label="السابق"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m0 0 6 6m-6-6 6-6"/></svg></button>
+   <button type="button" class="plans-step" data-plans-step="1" aria-controls="plans-rail" aria-label="التالي"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></button>
+  </div>
+ </div>
+ <section class="example wrap" id="plan-example" aria-labelledby="example-label">
   <div><h2 class="eyebrow" id="example-label">مثال توضيحي</h2>
    <div aria-live="polite"><div class="example-copy" data-example="campaign"><h3>إطلاق منتج جديد</h3><p>بدل عرض مواصفات المنتج، يجرّب الزائر إحدى ميزاته داخل الإعلان، ثم تظهر له دعوة لاتخاذ الخطوة التالية.</p></div><div class="example-copy" data-example="event" hidden><h3>جناح في معرض</h3><p>يخوض الزائر تحدّيًا قصيرًا على شاشة الجناح، ثم تظهر نتيجته وتصبح الشاشة جاهزة للمشارك التالي.</p></div><div class="example-copy" data-example="game" hidden><h3>لعبة قصيرة للعلامة</h3><p>يخوض اللاعب تحدّيًا بشخصية من عالم العلامة، ويعيد المحاولة ليتجاوز نتيجته.</p></div></div></div>
   <div class="example-action"><a class="plan-proceed" href="../contact/?plan=campaign" data-locale-link>جهّز ملخّص هذه الخطة</a><small>نحدّد التكلفة والمدة بعد الاتفاق على نطاق المشروع.</small></div>

@@ -1,0 +1,6 @@
+/* The logo's eye is the pointer, without hiding text-editing or touch affordances. */
+@media(hover:hover) and (pointer:fine) and (forced-colors:none){
+ html{--lamha-cursor:url("./lamha-eye.svg?v=1") 16 16;cursor:var(--lamha-cursor),auto}
+ body :is(a:any-link,button:not(:disabled),summary,label,[role="button"],canvas,#brand,.meeting-visual,.meeting-art,.visual,.encounter-screen,.plans-rail){cursor:var(--lamha-cursor),pointer!important}
+ body :is(input:not([type]),input[type="text"],input[type="email"],input[type="tel"],input[type="search"],textarea,[contenteditable="true"]){cursor:text!important}
+}

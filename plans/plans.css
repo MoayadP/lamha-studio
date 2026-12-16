@@ -109,3 +109,59 @@ html[lang="ar"] .plans-page :is(.plan-card h2,.example h3){line-height:1.36;lett
 .plan-card .campaign-device{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .plan-card .campaign-screen{position:absolute;left:32.56%;top:13.12%;width:35.0%;height:74.10%;object-fit:cover;clip-path:polygon(8% .2%,26.2% .2%,27% 2.8%,31% 3.6%,72% 3.7%,74.9% 2.8%,75.5% .6%,93.4% .6%,97.2% 2%,100% 4.5%,97.8% 96.6%,95.3% 98.9%,91.6% 100%,8.6% 99.8%,3.4% 98.9%,.7% 96%,0 93%,2% 4%,4.5% 1.8%)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.plan-card:hover .campaign-phone{scale:1.04}.plan-card:hover .campaign-phone img{transform:none}}
+
+/* An editorial intro travels along the same horizontal rail as the plans. */
+.plans-page{--plans-gutter:clamp(20px,5vw,82px);--plans-gap:clamp(16px,2.1vw,32px)}
+.plans-rail{
+ display:flex;align-items:stretch;gap:var(--plans-gap);
+ width:100%;overflow-x:auto;overscroll-behavior-inline:contain;
+ padding:clamp(20px,4.5vh,56px) var(--plans-gutter) clamp(23px,3.8vh,35px);
+ scroll-padding-inline:var(--plans-gutter);
+ scrollbar-width:none;
+}
+.plans-rail:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.plans-rail .plans-intro{
+ flex:0 0 clamp(235px,29vw,420px);align-self:stretch;
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ padding-block:clamp(25px,6vh,68px);
+ padding-inline-end:clamp(18px,3.7vw,57px);
+ border-inline-end:1px solid var(--border);
+}
+.plans-rail .plans-intro h1{font-size:clamp(2.2rem,4.45vw,5.25rem);margin-block:.22em .4em}
+.plans-rail .plans-intro .lede{font-size:clamp(1rem,1.3vw,1.16rem);max-width:29ch}
+.plans-hint{margin:clamp(24px,6vh,54px) 0 0;color:var(--accent);font-size:.875rem;font-weight:700}
+.plans-rail .plan-grid{display:flex;flex:none;gap:var(--plans-gap)}
+.plans-rail .plan-card{
+ flex:0 0 clamp(290px,42vw,550px);
+ width:clamp(290px,42vw,550px);min-height:0;
+ background:linear-gradient(152deg,var(--cover-bg),color-mix(in srgb,var(--cover-bg) 65%,#150e19) 90%);
+}
+.plans-rail .plan-card .plan-art{aspect-ratio:16/8.5;max-height:min(28vh,245px);margin-block:.76rem .98rem}
+.plans-rail .campaign-phone{inset-inline:0;margin-inline:auto;width:min(78%,28vh,245px)}
+.plans-rail::-webkit-scrollbar{display:none}
+.plans-rail .plan-card ul{margin-block-end:1rem}
+.plans-rail .plan-card p{margin-block:.48rem .85rem}
+.plans-rail .plan-pick{margin-block-start:auto}
+.plans-controls{display:flex;align-items:center;gap:24px;padding-block:12px 0}
+.plans-controls-buttons{display:flex;gap:8px}
+.plans-meter{flex:1;height:2px;background:var(--border);overflow:hidden}
+.plans-meter span{display:block;width:100%;height:100%;transform-origin:left center;transform:scaleX(var(--plans-progress,.16));background:var(--brand)}
+html[dir=rtl] .plans-meter span{transform-origin:right center}
+.plans-step{display:grid;place-items:center;position:relative;width:44px;height:44px;border:1px solid var(--border);border-radius:50%;background:var(--panel)}
+.plans-step:disabled{opacity:.42}
+.plans-step:not(:disabled):hover{border-color:var(--accent)}
+.plans-step svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+html[dir=rtl] .plans-step svg{scale:-1 1}
+#plan-example.wrap{margin-inline:auto}
+@media(min-width:730px){.plans-rail .plan-card{flex-basis:auto}}
+@media(max-width:729px){
+ .plans-rail{--plans-gutter:20px}
+ .plans-rail .plans-intro{flex-basis:min(78vw,360px);padding-inline-end:24px}
+ .plans-rail .plans-intro h1{font-size:clamp(2.35rem,9vw,4rem)}
+ .plans-rail .plan-card{flex:0 0 auto;width:clamp(230px,82vw,425px)}
+ .plans-rail .plan-card .plan-art{max-height:210px}
+}
+@media(pointer:coarse){
+ .plans-rail{scroll-snap-type:x proximity;scrollbar-width:none}
+ .plans-rail :is(.plans-intro,.plan-card){scroll-snap-align:start}
+}
